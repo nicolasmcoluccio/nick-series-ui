@@ -68,7 +68,7 @@ function PaginaSerie() {
           <h2>De qué se trata</h2>
           <Resumen className="serie__resumen" html={serie.summary} />
         </section>
-        <Episodios episodios={episodios} />
+        <Episodios key={serie.id} serie={serie} episodios={episodios} />
         <Elenco elenco={elenco} />
       </div>
     </main>

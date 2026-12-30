@@ -5,6 +5,8 @@ export type EstadoSeguimiento = "pendiente" | "viendo" | "vista";
 export interface SerieSeguida {
   serie: Serie;
   estado: EstadoSeguimiento;
+  /** Ids de los episodios vistos. */
+  vistos: number[];
 }
 
 export const ESTADOS_SEGUIMIENTO: { valor: EstadoSeguimiento; etiqueta: string; plural: string }[] = [
@@ -31,10 +33,10 @@ function leerLista<T>(clave: string): T[] | null {
  */
 export function leerSeguidas(): SerieSeguida[] {
   const seguidas = leerLista<SerieSeguida>(CLAVE);
-  if (seguidas) return seguidas;
+  if (seguidas) return seguidas.map((seguida) => ({ ...seguida, vistos: seguida.vistos ?? [] }));
 
   // Antes había una lista única de favoritas: se conservan como pendientes.
-  return (leerLista<Serie>(CLAVE_FAVORITAS) ?? []).map((serie) => ({ serie, estado: "pendiente" }));
+  return (leerLista<Serie>(CLAVE_FAVORITAS) ?? []).map((serie) => ({ serie, estado: "pendiente", vistos: [] }));
 }
 
 export function guardarSeguidas(seguidas: SerieSeguida[]) {

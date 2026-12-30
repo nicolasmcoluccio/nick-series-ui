@@ -56,7 +56,7 @@ test("no llama a la API sin texto y limpia los resultados", async () => {
 
 test("informa el error de la API y permite reintentar", async () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
-  fetchMock.mockResolvedValue({ ok: false, status: 429 });
+  fetchMock.mockResolvedValue({ ok: false, status: 500 });
   const { result } = buscar("lost");
   await esperar();
   expect(result.current.estado).toBe("error");

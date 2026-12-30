@@ -24,7 +24,7 @@ beforeEach(() => {
     "fetch",
     vi.fn(async (url: string) => ({
       ok: true,
-      json: async () => (url.includes("/shows/2?") ? DETALLE : url.includes("/search/") ? [{ score: 1, show: show(9, "Lost", 90, 8) }] : [show(1, "Poco vista", 10, 9), show(2, "Popular", 100, 7), show(3, "Popular y mejor", 100, 9)]),
+      json: async () => (url.includes("/shows/2?") ? DETALLE : url.includes("/shows/2/episodes") ? DETALLE._embedded.episodes : url.includes("/search/") ? [{ score: 1, show: show(9, "Lost", 90, 8) }] : [show(1, "Poco vista", 10, 9), show(2, "Popular", 100, 7), show(3, "Popular y mejor", 100, 9)]),
     }))
   );
 });
@@ -107,4 +107,32 @@ test("de la ficha se llega a la página de la serie, con episodios y elenco", as
 test.each(["/serie/abc", "/cualquier-cosa"])("muestra el aviso de página inexistente en %s", async (direccion) => {
   abrir(direccion);
   expect(await screen.findByText("La página que buscás no existe o cambió de lugar.")).toBeInTheDocument();
+});
+
+test("marca episodios, ajusta el estado y muestra el progreso", async () => {
+  abrir("/serie/2");
+  await userEvent.click(await screen.findByRole("checkbox", { name: /piloto/i }));
+  // Terminó y se vieron todos los emitidos: pasa sola a vista.
+  expect(screen.getByRole("button", { name: "Vista" })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByText("1 de 1 vistos")).toBeInTheDocument();
+  expect(JSON.parse(localStorage.getItem("seguimiento")!)).toMatchObject([{ estado: "vista", vistos: [21] }]);
+
+  await userEvent.click(screen.getByRole("button", { name: "Desmarcar temporada" }));
+  expect(screen.getByRole("button", { name: "Viendo" })).toHaveAttribute("aria-pressed", "true");
+
+  await userEvent.selectOptions(screen.getByRole("combobox", { name: "Temporada" }), "2");
+  expect(screen.getByRole("checkbox", { name: /regreso/i })).toBeDisabled();
+
+  await userEvent.click(screen.getByRole("link", { name: "Mis series 1" }));
+  expect(await screen.findByText("0 de 1 vistos")).toBeInTheDocument();
+  expect(screen.getByText("Piloto")).toBeInTheDocument();
+});
+
+test("avisa antes de quitar una serie con progreso", async () => {
+  const confirmar = vi.spyOn(window, "confirm").mockReturnValue(false);
+  abrir("/serie/2");
+  await userEvent.click(await screen.findByRole("checkbox", { name: /piloto/i }));
+  await userEvent.click(screen.getByRole("button", { name: "Quitar" }));
+  expect(confirmar).toHaveBeenCalledOnce();
+  expect(screen.getByRole("link", { name: "Mis series 1" })).toBeInTheDocument();
 });
