@@ -15,7 +15,7 @@ function Progreso({ episodios, vistos }: { episodios: Episodio[]; vistos: number
       <p>
         {progreso.siguiente ? (
           <>
-            Sigue: <strong>{codigoEpisodio(progreso.siguiente)}</strong> <span lang="en">{progreso.siguiente.name}</span>
+            Sigue: <strong>{codigoEpisodio(progreso.siguiente)}</strong> {progreso.siguiente.name}
           </>
         ) : (
           "Estás al día"

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { buscarSeries } from "../api/tvmaze";
+import { buscarSeries } from "../api/series";
 import type { Serie } from "../types";
 
 export const DEMORA_BUSQUEDA_MS = 300;

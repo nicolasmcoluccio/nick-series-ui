@@ -1,15 +1,14 @@
 import type { Serie } from "../types";
 import { formatearDia } from "../utils/fechas";
-import { etiquetaEstado, etiquetaGenero } from "../utils/filtros";
+import { etiquetaEstado } from "../utils/filtros";
 
 function DatosSerie({ serie }: { serie: Serie }) {
   const datos = [
     ["Estado", serie.status && etiquetaEstado(serie.status)],
-    ["Géneros", serie.genres.map(etiquetaGenero).join(", ")],
+    ["Géneros", serie.genres.join(", ")],
     ["Estreno", serie.premiered && formatearDia(serie.premiered)],
     ["Final", serie.ended && formatearDia(serie.ended)],
-    ["Canal", serie.network?.name],
-    ["Streaming", serie.webChannel?.name],
+    ["Canal", serie.canal],
     ["Rating", serie.rating.average],
   ].filter(([, valor]) => valor);
 

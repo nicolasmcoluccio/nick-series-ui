@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ErrorApi } from "../api/tvmaze";
+import { ErrorApi } from "../api/series";
 
 export type EstadoPeticion = "cargando" | "lista" | "error" | "inexistente";
 

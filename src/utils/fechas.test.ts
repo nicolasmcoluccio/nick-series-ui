@@ -1,11 +1,11 @@
 import { expect, test } from "vitest";
 import { cuandoSale } from "./fechas";
 
-// Sin zona horaria: son horas locales, así el test da igual en cualquier máquina.
+// Sin zona horaria: es hora local, así el test da igual en cualquier máquina.
 const AHORA = new Date("2026-12-30T23:00:00");
 
 test.each([
-  ["2026-12-30T23:30:00", "Hoy"],
-  ["2026-12-31T01:00:00", "Mañana"],
-  ["2027-01-02T22:00:00", "En 3 días"],
-])("%s es %s", (momento, esperado) => expect(cuandoSale(momento, AHORA)).toBe(esperado));
+  ["2026-12-30", "Hoy"],
+  ["2026-12-31", "Mañana"],
+  ["2027-01-02", "En 3 días"],
+])("%s es %s", (dia, esperado) => expect(cuandoSale(dia, AHORA)).toBe(esperado));

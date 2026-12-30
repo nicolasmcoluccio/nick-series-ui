@@ -20,7 +20,7 @@ function FichaSerie({ serie, onCerrar }: FichaSerieProps) {
         <div className="ficha__texto">
           <h2>{serie.name}</h2>
           <DatosSerie serie={serie} />
-          <Resumen className="ficha__resumen" html={serie.summary} desplazable />
+          <Resumen className="ficha__resumen" serie={serie} desplazable />
           <div className="ficha__acciones">
             <SelectorEstado serie={serie} />
             <Link className="enlace" to={`/serie/${serie.id}`} onClick={onCerrar}>

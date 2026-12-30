@@ -1,50 +1,46 @@
-export interface Canal {
-  id: number;
-  name: string;
-}
+export type EstadoSerie = "desarrollo" | "emision" | "finalizada";
 
 export interface Serie {
   id: number;
   name: string;
   genres: string[];
-  status: string | null;
+  status: EstadoSerie | null;
   premiered: string | null;
   ended: string | null;
   rating: { average: number | null };
-  network: Canal | null;
-  webChannel: Canal | null;
+  canal: string | null;
   image: { medium: string; original: string } | null;
   summary: string | null;
-}
-
-/** Serie tal como la devuelve TVMaze. `weight` es su popularidad, de 0 a 100. */
-export interface SerieApi extends Serie {
-  weight: number;
-}
-
-/** Elemento que devuelve https://api.tvmaze.com/search/shows */
-export interface ResultadoBusqueda {
-  score: number;
-  show: SerieApi;
+  /** Si no hay resumen en español, se usa el inglés. */
+  idiomaResumen: "es" | "en";
 }
 
 export interface Episodio {
   id: number;
   name: string;
   season: number;
-  number: number | null;
-  /** Fecha y hora de emisión en ISO 8601. Falta si todavía no se anunció. */
-  airstamp: string | null;
+  number: number;
+  /** Día de emisión (AAAA-MM-DD). Falta si todavía no se anunció. */
+  emision: string | null;
   runtime: number | null;
 }
 
 export interface Integrante {
-  person: { id: number; name: string; image: { medium: string } | null };
-  character: { id: number; name: string };
+  id: number;
+  nombre: string;
+  personaje: string;
+  foto: string | null;
 }
 
 export interface DetalleSerie {
   serie: Serie;
   episodios: Episodio[];
   elenco: Integrante[];
+}
+
+/** Serie guardada con la API anterior (TVMaze), pasada a TMDB. */
+export interface SerieConvertida {
+  serie: Serie;
+  /** Id de TMDB de cada episodio, por su id anterior. */
+  episodios: Record<number, number>;
 }

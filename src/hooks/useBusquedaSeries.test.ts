@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { DEMORA_BUSQUEDA_MS, useBusquedaSeries } from "./useBusquedaSeries";
 
-const respuesta = (name: string) => ({ ok: true, json: async () => [{ score: 1, show: { id: 1, name } }] });
+const respuesta = (name: string) => ({ ok: true, json: async () => [{ id: 1, name }] });
 const esperar = (ms = DEMORA_BUSQUEDA_MS) => act(() => vi.advanceTimersByTimeAsync(ms));
 const fetchMock = vi.fn();
 

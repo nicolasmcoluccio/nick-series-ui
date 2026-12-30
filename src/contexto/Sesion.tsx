@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { borrarSeguidas, guardarSeguidas } from "../almacen/seguimiento";
+import { borrarSeguidas, guardarSeguidas, leerAnteriores } from "../almacen/seguimiento";
 import { CLAVE_SEGUIMIENTO, guardarNombre, guardarSesion, leerNombre, leerSesion, type Sesion } from "../almacen/sesion";
+import Conversion from "../pages/Conversion";
 import Entrada from "../pages/Entrada";
 import { armarDemo } from "../utils/demo";
 import { SeguimientoProvider } from "./Seguimiento";
@@ -19,6 +20,7 @@ const Contexto = createContext<DatosSesion | null>(null);
  */
 export function SesionProvider({ children }: { children: ReactNode }) {
   const [sesion, setSesion] = useState(leerSesion);
+  const [faltaConvertir, setFaltaConvertir] = useState(() => leerAnteriores().length > 0);
   const [nombre, setNombre] = useState(leerNombre);
 
   const cambiarSesion = (nueva: Sesion | null) => {
@@ -43,6 +45,7 @@ export function SesionProvider({ children }: { children: ReactNode }) {
   };
 
   if (!sesion) return <Entrada nombreGuardado={nombre} onEntrar={entrar} onProbarDemo={probarDemo} />;
+  if (sesion === "personal" && faltaConvertir) return <Conversion onLista={() => setFaltaConvertir(false)} />;
 
   return (
     <Contexto.Provider value={{ nombre, esDemo: sesion === "demo", salir }}>

@@ -27,3 +27,8 @@
   padding-block: 10px;
   color: var(--slime-vivo);
 }
+
+.pie__fuente {
+  max-width: 340px;
+  font-size: 14px;
+}

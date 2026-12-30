@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
 import "../componentsStyles/listaSeries.css";
 import type { EstadoBusqueda } from "../hooks/useBusquedaSeries";
+import { GENEROS } from "../generos";
 import type { Serie } from "../types";
-import { aplicarFiltros, ESTADOS, FILTROS_VACIOS, GENEROS, type Filtros, type Orden } from "../utils/filtros";
+import { aplicarFiltros, ESTADOS, FILTROS_VACIOS, type Filtros, type Orden } from "../utils/filtros";
 import Aviso from "./Aviso";
 import TarjetaSerie from "./TarjetaSerie";
 
 export const SERIES_POR_TANDA = 24;
+
+const NOMBRES_GENEROS = Object.values(GENEROS).sort((a, b) => a.localeCompare(b, "es"));
 
 interface ListaSeriesProps {
   titulo: string;
@@ -38,10 +41,8 @@ function ListaSeries({ titulo, series, estado, onReintentar, filtros, setFiltros
       <div className="filtros">
         <select aria-label="Género" value={filtros.genero} onChange={(e) => cambiarFiltro({ genero: e.target.value })}>
           <option value="">Género</option>
-          {GENEROS.map(({ valor, etiqueta }) => (
-            <option key={valor} value={valor}>
-              {etiqueta}
-            </option>
+          {NOMBRES_GENEROS.map((genero) => (
+            <option key={genero}>{genero}</option>
           ))}
         </select>
         <select aria-label="Estado" value={filtros.estado} onChange={(e) => cambiarFiltro({ estado: e.target.value })}>

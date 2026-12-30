@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import "../componentsStyles/paginaSerie.css";
-import { traerDetalleSerie } from "../api/tvmaze";
+import { traerDetalleSerie } from "../api/series";
 import Aviso from "../components/Aviso";
 import DatosSerie from "../components/DatosSerie";
 import Elenco from "../components/Elenco";
@@ -66,7 +66,7 @@ function PaginaSerie() {
       <div className="contenido pagina">
         <section>
           <h2>De qué se trata</h2>
-          <Resumen className="serie__resumen" html={serie.summary} />
+          <Resumen className="serie__resumen" serie={serie} />
         </section>
         <Episodios key={serie.id} serie={serie} episodios={episodios} />
         <Elenco elenco={elenco} />

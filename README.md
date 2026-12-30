@@ -1,6 +1,6 @@
 # Nick Series
 
-Aplicación web para descubrir series y llevar la cuenta de lo que estás viendo. Los datos vienen de la [API de TVMaze](https://www.tvmaze.com/api).
+Aplicación web para descubrir series y llevar la cuenta de lo que estás viendo. Los datos y las imágenes vienen de [TMDB](https://www.themoviedb.org), con títulos, resúmenes y episodios en español.
 
 ![Página de inicio con buscador, series destacadas y filtros](docs/capturas/inicio.webp)
 
@@ -26,19 +26,25 @@ Aplicación web para descubrir series y llevar la cuenta de lo que estás viendo
 
 ## Cómo está hecho
 
-React 18, React Router, TypeScript, Vite, Vitest y Testing Library. Los estilos son CSS propio, sin librerías de componentes.
+React 18, React Router, TypeScript, Vite, Vitest y Testing Library. Los estilos son CSS propio, sin librerías de componentes. Se publica en Netlify.
 
+- **API propia:** una función de Netlify consulta a TMDB, así el token nunca llega al navegador. También completa las traducciones que faltan y devuelve solo lo que la app usa.
 - **Datos del seguimiento:** se guardan en el navegador. Solo `src/almacen` sabe dónde, así que se puede pasar a un servidor sin tocar la interfaz.
 - **Ingreso:** es de muestra. Separa la demo de las series propias, pero no protege datos: por eso no pide contraseña.
 - **Direcciones para compartir:** cada serie y cada búsqueda tienen la suya, y se puede ir atrás y adelante.
-- **Límite de la API:** TVMaze restringe la cantidad de pedidos, así que la búsqueda espera a que se termine de escribir, los episodios se reutilizan y los pedidos rechazados se reintentan.
-- **Contenido externo:** los resúmenes llegan como HTML y se limpian con DOMPurify antes de mostrarse.
+- **Rapidez:** la búsqueda espera a que se termine de escribir, y Netlify guarda las respuestas para no repetir pedidos a TMDB.
 - **Accesibilidad:** ventanas nativas con `<dialog>`, controles con etiqueta y colores con contraste medido en los dos modos.
 - **Tests:** cubren los recorridos principales y corren en GitHub en cada PR.
 
 ## Cómo correrlo
 
 Necesitás Node.js 24 (también sirve la 22.13 o posterior de esa línea).
+
+También un [token de lectura de TMDB](https://www.themoviedb.org/settings/api), que es gratis. Va en un archivo `.env.local`, que no se sube al repositorio:
+
+```
+TMDB_TOKEN=tu_token
+```
 
 ```bash
 npm install
@@ -55,11 +61,15 @@ La app queda en http://localhost:3000.
 | `npm run build` | Revisa los tipos y genera `dist/` |
 | `npm run preview` | Sirve el build localmente |
 
+Para publicar en Netlify, el mismo `TMDB_TOKEN` se carga como variable de entorno del sitio.
+
 ## Estructura
 
 ```
+netlify/functions/    Función que atiende /api
+servidor/             API propia sobre TMDB
 src/
-  api/                Llamadas a TVMaze
+  api/                Llamadas a la API propia
   almacen/            Guardado de la sesión y el seguimiento
   components/         Componentes de la interfaz
   componentsStyles/   Estilos por componente
@@ -69,3 +79,7 @@ src/
   utils/              Filtros, fechas, progreso y demo
   types.ts            Tipos compartidos
 ```
+
+---
+
+Este producto usa la API de TMDB, pero no está avalado ni certificado por TMDB.

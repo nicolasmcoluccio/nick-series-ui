@@ -1,7 +1,8 @@
 import type { EstadoSeguimiento } from "../almacen/seguimiento";
 import type { Episodio, Serie } from "../types";
+import { hoy } from "./fechas";
 
-export const yaSeEmitio = ({ airstamp }: Episodio, ahora = new Date()) => airstamp !== null && new Date(airstamp) <= ahora;
+export const yaSeEmitio = ({ emision }: Episodio, ahora = new Date()) => emision !== null && emision <= hoy(ahora);
 
 export function calcularProgreso(episodios: Episodio[], idsVistos: number[], ahora = new Date()) {
   const vistos = new Set(idsVistos);
@@ -19,7 +20,7 @@ export function calcularProgreso(episodios: Episodio[], idsVistos: number[], aho
 /** Una serie queda vista solo si terminó y se vieron todos sus episodios: si sigue en emisión, van a salir más. */
 export function estadoSegunProgreso(serie: Serie, episodios: Episodio[], idsVistos: number[]): EstadoSeguimiento {
   const { total, vistos } = calcularProgreso(episodios, idsVistos);
-  return serie.status === "Ended" && total > 0 && vistos === total ? "vista" : "viendo";
+  return serie.status === "finalizada" && total > 0 && vistos === total ? "vista" : "viendo";
 }
 
-export const codigoEpisodio = ({ season, number }: Episodio) => (number === null ? `T${season} especial` : `T${season} E${number}`);
+export const codigoEpisodio = ({ season, number }: Episodio) => `T${season} E${number}`;
