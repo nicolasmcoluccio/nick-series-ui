@@ -66,3 +66,16 @@
     padding-right: 0;
   }
 }
+
+/* La separación va en el botón porque algunos resúmenes llegan sin párrafos. */
+.ficha__texto .boton {
+  margin-top: 24px;
+}
+
+.ficha__texto p {
+  margin: 0;
+}
+
+.ficha__texto p + p {
+  margin-top: 12px;
+}
