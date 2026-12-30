@@ -7,6 +7,7 @@ import ProgresoTarjeta from "../components/ProgresoTarjeta";
 import ProximosEpisodios from "../components/ProximosEpisodios";
 import TarjetaSerie from "../components/TarjetaSerie";
 import { useSeguimiento } from "../contexto/Seguimiento";
+import { useSesion } from "../contexto/Sesion";
 import { useTitulo } from "../hooks/useTitulo";
 
 const SIN_SERIES: Record<EstadoSeguimiento, string> = {
@@ -18,6 +19,7 @@ const SIN_SERIES: Record<EstadoSeguimiento, string> = {
 function MisSeries() {
   useTitulo("Mis series");
   const { seguidas } = useSeguimiento();
+  const { nombre, esDemo, salir } = useSesion();
   const cantidad = (estado: EstadoSeguimiento) => seguidas.filter((seguida) => seguida.estado === estado).length;
   const [elegido, setElegido] = useState<EstadoSeguimiento>(() => ESTADOS_SEGUIMIENTO.find(({ valor }) => cantidad(valor) > 0)?.valor ?? "viendo");
   const visibles = seguidas.filter(({ estado }) => estado === elegido);
@@ -25,6 +27,12 @@ function MisSeries() {
   return (
     <main className="contenido pagina">
       <h1 className="mis-series__titulo">Mis series</h1>
+      <div className="mis-series__sesion">
+        <p>{esDemo ? "Estás en la demo. Tocá lo que quieras: los cambios se borran al salir." : `Hola, ${nombre}`}</p>
+        <button type="button" className="enlace" onClick={salir}>
+          {esDemo ? "Salir de la demo" : "Salir"}
+        </button>
+      </div>
       {seguidas.length === 0 ? (
         <Aviso titulo="Acá todavía no hay nada" texto="Agregá las series que quieras ver y seguilas desde acá.">
           <Link className="boton boton--tinta" to="/">

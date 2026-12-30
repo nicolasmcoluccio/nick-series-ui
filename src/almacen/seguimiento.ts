@@ -29,16 +29,20 @@ function leerLista<T>(clave: string): T[] | null {
 
 /*
  * Único lugar que sabe dónde se guarda el seguimiento. Para sincronizarlo con
- * un servidor alcanza con reemplazar estas dos funciones.
+ * un servidor alcanza con reemplazar estas funciones.
  */
-export function leerSeguidas(): SerieSeguida[] {
-  const seguidas = leerLista<SerieSeguida>(CLAVE);
+export function leerSeguidas(clave = CLAVE): SerieSeguida[] {
+  const seguidas = leerLista<SerieSeguida>(clave);
   if (seguidas) return seguidas.map((seguida) => ({ ...seguida, vistos: seguida.vistos ?? [] }));
+
+  if (clave !== CLAVE) return [];
 
   // Antes había una lista única de favoritas: se conservan como pendientes.
   return (leerLista<Serie>(CLAVE_FAVORITAS) ?? []).map((serie) => ({ serie, estado: "pendiente", vistos: [] }));
 }
 
-export function guardarSeguidas(seguidas: SerieSeguida[]) {
-  localStorage.setItem(CLAVE, JSON.stringify(seguidas));
+export function guardarSeguidas(seguidas: SerieSeguida[], clave = CLAVE) {
+  localStorage.setItem(clave, JSON.stringify(seguidas));
 }
+
+export const borrarSeguidas = (clave: string) => localStorage.removeItem(clave);

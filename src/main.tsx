@@ -4,16 +4,16 @@ import "@fontsource/titan-one";
 import "@fontsource-variable/lexend";
 import "./index.css";
 import { BrowserRouter } from "react-router";
-import { SeguimientoProvider } from "./contexto/Seguimiento";
+import { SesionProvider } from "./contexto/Sesion";
 import App from "./App";
 
 const root = ReactDOM.createRoot(document.getElementById("root")!);
 root.render(
   <React.StrictMode>
     <BrowserRouter>
-      <SeguimientoProvider>
+      <SesionProvider>
         <App />
-      </SeguimientoProvider>
+      </SesionProvider>
     </BrowserRouter>
   </React.StrictMode>
 );

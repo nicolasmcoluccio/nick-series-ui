@@ -8,6 +8,7 @@
 
 /* El slime cae desde la portada sobre la sección siguiente. */
 .portada::after,
+.entrada__slime::after,
 .serie__banda::after {
   content: "";
   position: absolute;
