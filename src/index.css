@@ -1,12 +1,12 @@
 /* Los colores se nombran por su uso, así el modo noche solo cambia estos valores. */
 :root {
   color-scheme: light;
-  --fondo: #ffffff;
+  --fondo: #f1ecf9;
   --superficie: #ffffff;
   --texto: #26143f;
   --texto-suave: #5f5273;
   --borde: #26143f;
-  --linea: #ddd6e6;
+  --linea: #d0c5e0;
   --slime: #7fbf1f;
   --oscuro: #26143f;
   --oscuro-claro: #402566;
