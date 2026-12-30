@@ -38,7 +38,7 @@ function ListaSeries({ titulo, series, estado, onReintentar, esFavorita, onAlter
 
       <div className="filtros">
         <select aria-label="Género" value={filtros.genero} onChange={(e) => cambiarFiltro({ genero: e.target.value })}>
-          <option value="">Todos los géneros</option>
+          <option value="">Género</option>
           {GENEROS.map(({ valor, etiqueta }) => (
             <option key={valor} value={valor}>
               {etiqueta}
@@ -46,7 +46,7 @@ function ListaSeries({ titulo, series, estado, onReintentar, esFavorita, onAlter
           ))}
         </select>
         <select aria-label="Estado" value={filtros.estado} onChange={(e) => cambiarFiltro({ estado: e.target.value })}>
-          <option value="">Cualquier estado</option>
+          <option value="">Estado</option>
           {ESTADOS.map(({ valor, etiqueta }) => (
             <option key={valor} value={valor}>
               {etiqueta}
@@ -56,7 +56,7 @@ function ListaSeries({ titulo, series, estado, onReintentar, esFavorita, onAlter
         <input type="number" aria-label="Año de estreno" placeholder="Año de estreno" value={filtros.anioEstreno} onChange={(e) => cambiarFiltro({ anioEstreno: e.target.value })} />
         <input type="number" aria-label="Año de finalización" placeholder="Año de final" value={filtros.anioFin} onChange={(e) => cambiarFiltro({ anioFin: e.target.value })} />
         <select aria-label="Orden" value={filtros.orden} onChange={(e) => cambiarFiltro({ orden: e.target.value as Orden })}>
-          <option value="">Orden sugerido</option>
+          <option value="">Orden</option>
           <option value="nombre">Por nombre</option>
           <option value="rating">Por rating</option>
         </select>
