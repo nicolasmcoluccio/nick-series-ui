@@ -9,6 +9,7 @@ const show = (id: number, name: string, datos = {}) => ({ id, name, genres: [], 
 
 const DETALLE = {
   serie: show(2, "Popular"),
+  trailer: { clave: "abc123", nombre: "Tráiler oficial", idioma: "en" },
   episodios: [
     { id: 21, name: "Piloto", season: 1, number: 1, emision: "2001-01-01", runtime: 40 },
     { id: 22, name: "Regreso", season: 2, number: 1, emision: null, runtime: null },
@@ -209,4 +210,14 @@ test("avisa qué series no se pudieron convertir", async () => {
   expect(await screen.findByText(/no están en el catálogo nuevo: Rareza/)).toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: "Seguir" }));
   expect(screen.getByRole("link", { name: "Mis series 1" })).toBeInTheDocument();
+});
+
+test("el tráiler se carga recién al abrirlo", async () => {
+  abrir("/serie/2");
+  const boton = await screen.findByRole("button", { name: "Ver tráiler" });
+  expect(screen.queryByTitle("Tráiler oficial")).not.toBeInTheDocument();
+  await userEvent.click(boton);
+  expect(screen.getByTitle("Tráiler oficial")).toHaveAttribute("src", expect.stringContaining("youtube-nocookie.com/embed/abc123"));
+  await userEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+  expect(screen.queryByTitle("Tráiler oficial")).not.toBeInTheDocument();
 });

@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 import { responder } from "./api";
-import { aElenco, aSerie, crearCliente, emparejarEpisodios } from "./tmdb";
+import { aElenco, aSerie, crearCliente, elegirTrailer, emparejarEpisodios } from "./tmdb";
 
 type Tmdb = Parameters<typeof aSerie>[0];
 const tmdb = (datos: Partial<Tmdb> = {}): Tmdb => ({
@@ -39,10 +39,19 @@ test("completa los nombres de episodios sin traducir y no cuenta los especiales"
     if (pathname.endsWith("/aggregate_credits")) return Response.json({ cast: [] });
     const nombre = { "es-MX": "Episodio 1", "es-ES": "Piloto" }[searchParams.get("language")!];
     const episodes = [{ id: 11, name: nombre, season_number: 1, episode_number: 1, air_date: "2001-01-01", runtime: 40 }];
-    return Response.json({ ...tmdb({ seasons: [{ season_number: 0 }, { season_number: 1 }] }), "season/1": { episodes } });
+    return Response.json({ videos: { results: [] }, ...tmdb({ seasons: [{ season_number: 0 }, { season_number: 1 }] }), "season/1": { episodes } });
   }));
   expect((await crearCliente("x").traerDetalle(1)).episodios).toMatchObject([{ id: 11, name: "Piloto", emision: "2001-01-01" }]);
   expect(pedidos.join()).not.toMatch(/season%2F0|language=en-US&append/);
+});
+
+test("elige el tráiler en español y evita los de temporadas avanzadas", () => {
+  const video = (key: string, datos = {}) => ({ key, name: "Tráiler", site: "YouTube", type: "Trailer", official: true, iso_639_1: "en", published_at: "2020-01-01", ...datos });
+  const elegir = (...videos: ReturnType<typeof video>[]) => elegirTrailer(videos)?.clave;
+  expect(elegir(video("en"), video("es", { iso_639_1: "es" }))).toBe("es");
+  expect(elegir(video("t5", { name: "TRAILER Temporada 5", iso_639_1: "es", official: false }), video("en"))).toBe("en");
+  expect(elegir(video("adelanto", { type: "Teaser", iso_639_1: "es" }), video("en"))).toBe("en");
+  expect(elegir(video("vimeo", { site: "Vimeo" }), video("detras", { type: "Featurette" }))).toBeUndefined();
 });
 
 test("empareja los episodios de la API anterior aunque un doble corra la numeración", () => {

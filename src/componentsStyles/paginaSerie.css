@@ -43,6 +43,13 @@
   color: inherit;
 }
 
+.serie__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
 .serie__resumen {
   max-width: 70ch;
   font-size: 17px;

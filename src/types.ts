@@ -32,8 +32,16 @@ export interface Integrante {
   foto: string | null;
 }
 
+/** Video de YouTube. */
+export interface Trailer {
+  clave: string;
+  nombre: string;
+  idioma: string;
+}
+
 export interface DetalleSerie {
   serie: Serie;
+  trailer: Trailer | null;
   episodios: Episodio[];
   elenco: Integrante[];
 }
