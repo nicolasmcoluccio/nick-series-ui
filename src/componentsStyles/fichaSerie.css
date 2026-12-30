@@ -81,6 +81,12 @@
     object-position: center 20%;
   }
 
+  /* Más alto y más abajo, para que entre el televisor completo. */
+  .ficha__cuerpo > .ficha__sin-poster {
+    height: 240px;
+    object-position: center 76%;
+  }
+
   .ficha__texto {
     flex: 0 1 auto;
     min-height: 0;
