@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import "../componentsStyles/misSeries.css";
 import { ESTADOS_SEGUIMIENTO, type EstadoSeguimiento } from "../almacen/seguimiento";
 import Aviso from "../components/Aviso";
+import ProgresoTarjeta from "../components/ProgresoTarjeta";
 import TarjetaSerie from "../components/TarjetaSerie";
 import { useSeguimiento } from "../contexto/Seguimiento";
 import { useTitulo } from "../hooks/useTitulo";
@@ -42,8 +43,10 @@ function MisSeries() {
             <p>{SIN_SERIES[elegido]}</p>
           ) : (
             <ul className="grilla">
-              {visibles.map(({ serie }) => (
-                <TarjetaSerie key={serie.id} serie={serie} />
+              {visibles.map((seguida) => (
+                <TarjetaSerie key={seguida.serie.id} serie={seguida.serie}>
+                  {elegido === "viendo" && <ProgresoTarjeta seguida={seguida} />}
+                </TarjetaSerie>
               ))}
             </ul>
           )}

@@ -35,7 +35,7 @@ function TarjetaSerie({ serie, onVerFicha, children }: TarjetaSerieProps) {
           {contenido}
         </Link>
       )}
-      {children ?? (
+      {children || (
         <p className="tarjeta__datos">
           {serie.premiered?.slice(0, 4) ?? "Sin fecha"}
           {serie.rating.average !== null && <span aria-label={`Rating ${serie.rating.average}`}>★ {serie.rating.average}</span>}

@@ -52,6 +52,23 @@
   margin: 0 0 12px;
 }
 
+.serie__controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pagina .progreso {
+  max-width: 520px;
+  margin-bottom: 24px;
+  font-size: 16px;
+}
+
+.pagina .tarjeta .progreso {
+  margin: 0;
+  font-size: 15px;
+}
+
 .serie__temporada {
   min-width: 200px;
   min-height: 46px;
@@ -68,13 +85,29 @@
 }
 
 .episodios li {
+  border-bottom: 1px solid var(--linea);
+}
+
+.episodios label {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) auto;
+  grid-template-columns: 26px 36px minmax(0, 1fr) auto;
   align-items: center;
   gap: 4px 16px;
   min-height: 56px;
   padding-block: 8px;
-  border-bottom: 1px solid var(--linea);
+  cursor: pointer;
+}
+
+.episodios label:has(:disabled) {
+  color: var(--texto-suave);
+  cursor: default;
+}
+
+.episodios input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--slime-vivo);
 }
 
 .episodios__numero {
@@ -138,12 +171,12 @@
     max-width: 190px;
   }
 
-  .episodios li {
-    grid-template-columns: 30px minmax(0, 1fr);
+  .episodios label {
+    grid-template-columns: 26px 30px minmax(0, 1fr);
   }
 
   .episodios__datos {
-    grid-column: 2;
+    grid-column: 3;
   }
 
   .elenco {

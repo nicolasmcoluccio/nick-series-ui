@@ -15,6 +15,11 @@ function SelectorEstado({ serie }: { serie: Serie }) {
     );
   }
 
+  const confirmarQuitar = () => {
+    const { length } = seguida.vistos;
+    if (length === 0 || window.confirm(`Se va a borrar tu progreso en ${serie.name} (${length} ${length === 1 ? "episodio visto" : "episodios vistos"}). ¿Querés quitarla?`)) quitar(serie);
+  };
+
   return (
     <div className="selector">
       <div className="selector__estados" role="group" aria-label="Estado en Mis series">
@@ -24,7 +29,7 @@ function SelectorEstado({ serie }: { serie: Serie }) {
           </button>
         ))}
       </div>
-      <button type="button" className="selector__quitar" onClick={() => quitar(serie)}>
+      <button type="button" className="selector__quitar" onClick={confirmarQuitar}>
         Quitar
       </button>
     </div>

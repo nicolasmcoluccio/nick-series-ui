@@ -8,8 +8,16 @@ export class ErrorApi extends Error {
   }
 }
 
-async function pedir<T>(ruta: string, signal?: AbortSignal): Promise<T> {
+const ESPERA_POR_LIMITE_MS = 3000;
+
+async function pedir<T>(ruta: string, signal?: AbortSignal, reintentos = 3): Promise<T> {
   const respuesta = await fetch(`${URL_BASE}${ruta}`, { signal });
+  // TVMaze limita la cantidad de pedidos cada 10 segundos.
+  if (respuesta.status === 429 && reintentos > 0) {
+    await new Promise((resolver) => setTimeout(resolver, ESPERA_POR_LIMITE_MS));
+    signal?.throwIfAborted();
+    return pedir(ruta, signal, reintentos - 1);
+  }
   if (!respuesta.ok) {
     throw new ErrorApi(respuesta.status);
   }
@@ -50,4 +58,17 @@ const aEpisodio = ({ id, name, season, number, airstamp, runtime }: Episodio): E
 export async function traerDetalleSerie(id: number, signal?: AbortSignal): Promise<DetalleSerie> {
   const show = await pedir<SerieApi & { _embedded: { episodes: Episodio[]; cast: Integrante[] } }>(`/shows/${id}?embed[]=episodes&embed[]=cast`, signal);
   return { serie: aSerie(show), episodios: show._embedded.episodes.map(aEpisodio), elenco: show._embedded.cast };
+}
+
+const episodiosPorSerie = new Map<number, Promise<Episodio[]>>();
+
+/** Guarda la respuesta mientras la página está abierta, porque se usa en varios lugares. */
+export function traerEpisodios(id: number): Promise<Episodio[]> {
+  let episodios = episodiosPorSerie.get(id);
+  if (!episodios) {
+    episodios = pedir<Episodio[]>(`/shows/${id}/episodes`).then((lista) => lista.map(aEpisodio));
+    episodios.catch(() => episodiosPorSerie.delete(id));
+    episodiosPorSerie.set(id, episodios);
+  }
+  return episodios;
 }
