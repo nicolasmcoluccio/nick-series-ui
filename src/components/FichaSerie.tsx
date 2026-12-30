@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import "../componentsStyles/fichaSerie.css";
-import imagenSerieSinImagen from "../media/imagenes/serie-sin-imagen.png";
+import sinPoster from "../media/imagenes/sin-poster.svg";
 import type { Serie } from "../types";
 import DatosSerie from "./DatosSerie";
 import Resumen from "./Resumen";
@@ -16,7 +16,7 @@ function FichaSerie({ serie, onCerrar }: FichaSerieProps) {
   return (
     <Ventana titulo={serie.name} className="ficha" onCerrar={onCerrar}>
       <div className="ficha__cuerpo">
-        <img src={serie.image?.original ?? imagenSerieSinImagen} alt={serie.image ? `Póster de ${serie.name}` : "Sin imagen"} />
+        <img src={serie.image?.original ?? sinPoster} alt={serie.image ? `Póster de ${serie.name}` : "Póster no disponible"} />
         <div className="ficha__texto">
           <h2>{serie.name}</h2>
           <DatosSerie serie={serie} />

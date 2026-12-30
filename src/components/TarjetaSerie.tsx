@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ESTADOS_SEGUIMIENTO } from "../almacen/seguimiento";
 import { useSeguimiento } from "../contexto/Seguimiento";
-import imagenSerieSinImagen from "../media/imagenes/serie-sin-imagen.png";
+import sinPoster from "../media/imagenes/sin-poster.svg";
 import type { Serie } from "../types";
 
 interface TarjetaSerieProps {
@@ -19,7 +19,7 @@ function TarjetaSerie({ serie, onVerFicha, children }: TarjetaSerieProps) {
 
   const contenido = (
     <>
-      <img src={serie.image?.medium ?? imagenSerieSinImagen} alt="" loading="lazy" width={210} height={295} />
+      <img src={serie.image?.medium ?? sinPoster} alt="" loading="lazy" width={210} height={295} />
       <span className="tarjeta__nombre">{serie.name}</span>
     </>
   );

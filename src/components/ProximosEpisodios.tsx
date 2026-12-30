@@ -3,7 +3,7 @@ import "../componentsStyles/proximosEpisodios.css";
 import type { SerieSeguida } from "../almacen/seguimiento";
 import { traerEpisodios } from "../api/tvmaze";
 import { usePeticion } from "../hooks/usePeticion";
-import imagenSerieSinImagen from "../media/imagenes/serie-sin-imagen.png";
+import sinPoster from "../media/imagenes/sin-poster.svg";
 import type { Episodio, Serie } from "../types";
 import { cuandoSale, formatearMomento } from "../utils/fechas";
 import { codigoEpisodio, yaSeEmitio } from "../utils/progreso";
@@ -40,7 +40,7 @@ function ProximosEpisodios({ seguidas }: { seguidas: SerieSeguida[] }) {
         {datos.map(({ serie, episodio }) => (
           <li key={serie.id}>
             <Link to={`/serie/${serie.id}`}>
-              <img src={serie.image?.medium ?? imagenSerieSinImagen} alt="" />
+              <img src={serie.image?.medium ?? sinPoster} alt="" />
               <span className="proximos__texto">
                 <strong className="proximos__cuando">{cuandoSale(episodio.airstamp)}</strong>
                 <strong>{serie.name}</strong>

@@ -9,7 +9,7 @@ import Resumen from "../components/Resumen";
 import SelectorEstado from "../components/SelectorEstado";
 import { usePeticion } from "../hooks/usePeticion";
 import { useTitulo } from "../hooks/useTitulo";
-import imagenSerieSinImagen from "../media/imagenes/serie-sin-imagen.png";
+import sinPoster from "../media/imagenes/sin-poster.svg";
 import NoEncontrada from "./NoEncontrada";
 
 function PaginaSerie() {
@@ -52,7 +52,7 @@ function PaginaSerie() {
     <main>
       <section className="serie__banda">
         <div className="contenido">
-          <img className="serie__poster" src={serie.image?.original ?? imagenSerieSinImagen} alt={serie.image ? `Póster de ${serie.name}` : "Sin imagen"} />
+          <img className="serie__poster" src={serie.image?.original ?? sinPoster} alt={serie.image ? `Póster de ${serie.name}` : "Póster no disponible"} />
           <div>
             <Link className="enlace" to="/">
               Volver al inicio
