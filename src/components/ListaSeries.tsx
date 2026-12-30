@@ -4,7 +4,6 @@ import type { Serie } from "../types";
 import type { EstadoBusqueda } from "../hooks/useBusquedaSeries";
 import { aplicarFiltros, ESTADOS, FILTROS_VACIOS, GENEROS, type Filtros, type Orden } from "../utils/filtros";
 import RowSerie from "./RowSerie";
-import "bootstrap/dist/css/bootstrap.min.css";
 import { Container, Col, Pagination, Row, Button, ButtonGroup } from "react-bootstrap";
 
 const SERIES_POR_PAGINA = 2;

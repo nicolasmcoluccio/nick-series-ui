@@ -1,15 +1,108 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  margin: auto !important;
-  background-color: #171c21 !important;
-  max-width: 1600px;
-  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4), 10px 0 30px rgba(0, 0, 0, 0.4);
-  padding: 0 !important;
+:root {
+  color-scheme: light;
+  --slime: #b5ee1c;
+  --slime-oscuro: #8cc400;
+  --naranja: #f67f21;
+  --naranja-claro: #ff9a47;
+  --tinta: #26143f;
+  --tinta-suave: #5f5273;
+  --papel: #ffffff;
+  --linea: #ddd6e6;
+  --titulos: "Titan One", "Arial Black", sans-serif;
+  --textos: "Lexend Variable", "Segoe UI", sans-serif;
+  --margen: max(5vw, 16px);
+  --ancho: 1240px;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 16px/1.55 var(--textos);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--titulos);
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+}
+
+.contenido {
+  width: 100%;
+  max-width: calc(var(--ancho) + 2 * var(--margen));
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--naranja);
+  color: var(--tinta);
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.boton:hover {
+  background: var(--naranja-claro);
+}
+
+.boton--tinta {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.boton--tinta:hover {
+  background: #402566;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

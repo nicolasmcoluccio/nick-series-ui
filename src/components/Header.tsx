@@ -1,56 +1,28 @@
-import type { FormEvent } from "react";
-import type { Serie } from "../types";
 import "../componentsStyles/header.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 import logoNick from "../media/iconos/logo-nick-series.png";
+import type { Serie } from "../types";
 import SeriesFavoritas from "./SeriesFavoritas";
-import { Button, Container, Nav, Navbar, Image, Form } from "react-bootstrap";
 
 interface HeaderProps {
-  seriesFavoritas: Serie[];
-  agregarSerie: (series: Serie[]) => void;
-  busquedaSerie: string;
-  modificarBusqueda: (busqueda: string) => void;
+  favoritas: Serie[];
+  onQuitarFavorita: (serie: Serie) => void;
+  busqueda: string;
+  onBuscar: (busqueda: string) => void;
 }
 
-function Header({ seriesFavoritas, agregarSerie, busquedaSerie, modificarBusqueda }: HeaderProps) {
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    handleScrollToSeries();
-  };
-
-  const handleScrollToSeries = () => {
-    const seriesElement = document.getElementById("series");
-    if (seriesElement) {
-      seriesElement.scrollIntoView();
-    }
-  };
-
+function Header({ favoritas, onQuitarFavorita, busqueda, onBuscar }: HeaderProps) {
   return (
-    <Navbar expand="lg" className="bg-body-tertiary" fixed="top" bg="dark" data-bs-theme="dark">
-      <Container fluid>
-        <Navbar.Brand>
-          <Image src={logoNick} alt="Nick Series" fluid className="logo-nav" />
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="navbarScroll" />
-        <Navbar.Collapse id="navbarScroll">
-          <Nav className="me-auto my-2 my-lg-0 items-nav" navbarScroll>
-            <Nav.Link href="#nosotros">Nosotros</Nav.Link>
-            <Nav.Link href="#series">Series</Nav.Link>
-            <Nav.Link href="#contacto">Contacto</Nav.Link>
-            <Nav.Link href="#misSeries">
-              <SeriesFavoritas seriesFavoritas={seriesFavoritas} agregarSerie={agregarSerie} />
-            </Nav.Link>
-          </Nav>
-          <Form onSubmit={handleSubmit} className="d-flex">
-            <Form.Control type="search" placeholder="NOMBRE SERIE" className="me-2" aria-label="Buscar series" value={busquedaSerie} onChange={(e) => modificarBusqueda(e.target.value)} onFocus={handleScrollToSeries} />
-            <Button type="submit" variant="outline-success">
-              BUSCAR
-            </Button>
-          </Form>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <header className="encabezado">
+      <div className="contenido">
+        <a className="encabezado__logo" href="/">
+          <img src={logoNick} alt="Nick Series, ir al inicio" />
+        </a>
+        <form className="encabezado__buscador" role="search" onSubmit={(e) => e.preventDefault()}>
+          <input type="search" placeholder="Buscá una serie" aria-label="Buscar series" value={busqueda} onChange={(e) => onBuscar(e.target.value)} />
+        </form>
+        <SeriesFavoritas favoritas={favoritas} onQuitar={onQuitarFavorita} />
+      </div>
+    </header>
   );
 }
 

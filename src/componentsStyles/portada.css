@@ -1,0 +1,63 @@
+.portada {
+  position: relative;
+  background: var(--slime);
+}
+
+/* El slime cae desde la portada sobre la sección siguiente. */
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 150px;
+  background: url("../media/imagenes/slime.svg") repeat-x center top;
+  pointer-events: none;
+}
+
+.portada + * {
+  padding-top: 170px;
+}
+
+.portada .contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 24px 40px;
+  padding-block: clamp(16px, 3vw, 40px);
+}
+
+.portada h1 {
+  font-size: clamp(40px, 6vw, 76px);
+}
+
+.portada p {
+  max-width: 34ch;
+  margin: 16px 0 0;
+  font-size: 18px;
+}
+
+.portada__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .portada .contenido {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portada__logo {
+    order: -1;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .portada::after {
+    height: 90px;
+    background-size: auto 90px;
+  }
+
+  .portada + * {
+    padding-top: 110px;
+  }
+}
