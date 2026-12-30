@@ -10,5 +10,5 @@ beforeEach(() => {
 test("muestra la bienvenida y el buscador", () => {
   render(<App />);
   expect(screen.getByRole("heading", { name: /bienvenidos a nick series/i })).toBeInTheDocument();
-  expect(screen.getByRole("searchbox", { name: /search/i })).toBeInTheDocument();
+  expect(screen.getByRole("searchbox", { name: /buscar series/i })).toBeInTheDocument();
 });

@@ -1,4 +1,4 @@
-import type { ChangeEvent, FormEvent } from "react";
+import type { FormEvent } from "react";
 import type { Serie } from "../types";
 import "../componentsStyles/header.css";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -11,17 +11,12 @@ interface HeaderProps {
   agregarSerie: (series: Serie[]) => void;
   busquedaSerie: string;
   modificarBusqueda: (busqueda: string) => void;
-  realizarBusquedaEnApi: (busqueda: string) => Promise<void>;
 }
 
-function Header({ seriesFavoritas, agregarSerie, busquedaSerie, modificarBusqueda, realizarBusquedaEnApi }: HeaderProps) {
+function Header({ seriesFavoritas, agregarSerie, busquedaSerie, modificarBusqueda }: HeaderProps) {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-  };
-
-  const busquedaEnVivo = (e: ChangeEvent<HTMLInputElement>) => {
-    modificarBusqueda(e.target.value);
-    realizarBusquedaEnApi(e.target.value);
+    handleScrollToSeries();
   };
 
   const handleScrollToSeries = () => {
@@ -48,8 +43,8 @@ function Header({ seriesFavoritas, agregarSerie, busquedaSerie, modificarBusqued
             </Nav.Link>
           </Nav>
           <Form onSubmit={handleSubmit} className="d-flex">
-            <Form.Control type="search" placeholder="NOMBRE SERIE" className="me-2" aria-label="Search" value={busquedaSerie} onChange={busquedaEnVivo} onFocus={handleScrollToSeries} />
-            <Button variant="outline-success" href="#series" onClick={() => realizarBusquedaEnApi(busquedaSerie)}>
+            <Form.Control type="search" placeholder="NOMBRE SERIE" className="me-2" aria-label="Buscar series" value={busquedaSerie} onChange={(e) => modificarBusqueda(e.target.value)} onFocus={handleScrollToSeries} />
+            <Button type="submit" variant="outline-success">
               BUSCAR
             </Button>
           </Form>
