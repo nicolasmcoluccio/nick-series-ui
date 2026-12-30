@@ -2,6 +2,8 @@
 
 Aplicación web para descubrir series y llevar la cuenta de lo que estás viendo. Los datos y las imágenes vienen de [TMDB](https://www.themoviedb.org), con títulos, resúmenes y episodios en español.
 
+**[Ver la app](https://nick-series-ui.netlify.app)**: con «Probar demo» se entra sin registrarse.
+
 ![Página de inicio con buscador, series destacadas y filtros](docs/capturas/inicio.webp)
 
 ## Qué se puede hacer
