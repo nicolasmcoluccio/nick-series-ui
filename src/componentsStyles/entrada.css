@@ -1,0 +1,92 @@
+.entrada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+  padding: 24px 16px 48px;
+  isolation: isolate;
+}
+
+.entrada__slime {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 250px;
+  background: var(--slime);
+}
+
+.entrada__tema {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.entrada__logo {
+  width: 230px;
+  height: 115px;
+  margin-block: 16px 20px;
+}
+
+.entrada__panel {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--superficie);
+  box-shadow: 0 12px 40px rgb(23 12 40 / 0.25);
+}
+
+.entrada__panel h1 {
+  font-size: 40px;
+}
+
+.entrada__panel p {
+  margin: 8px 0 24px;
+}
+
+.entrada__panel form {
+  display: grid;
+}
+
+.entrada__panel label {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.entrada__panel input {
+  min-height: 48px;
+  margin-bottom: 16px;
+  padding: 8px 20px;
+  border: 2px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+}
+
+.entrada__panel .boton {
+  width: 100%;
+  min-height: 48px;
+}
+
+.entrada__panel .entrada__nota {
+  margin: 10px 0 0;
+  color: var(--texto-suave);
+  font-size: 14px;
+  text-align: center;
+}
+
+.entrada__panel .entrada__separador {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-block: 18px;
+  color: var(--texto-suave);
+}
+
+.entrada__separador::before,
+.entrada__separador::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--linea);
+}

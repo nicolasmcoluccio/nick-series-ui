@@ -1,15 +1,150 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  margin: auto !important;
-  background-color: #171c21 !important;
-  max-width: 1600px;
-  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4), 10px 0 30px rgba(0, 0, 0, 0.4);
-  padding: 0 !important;
+/* Los colores se nombran por su uso, así el modo noche solo cambia estos valores. */
+:root {
+  color-scheme: light;
+  --fondo: #f1ecf9;
+  --superficie: #ffffff;
+  --texto: #26143f;
+  --texto-suave: #5f5273;
+  --borde: #26143f;
+  --linea: #d0c5e0;
+  --slime: #7fbf1f;
+  --oscuro: #26143f;
+  --oscuro-claro: #402566;
+  --pie: #26143f;
+  --velo: rgb(38 20 63 / 0.72);
+
+  /* Iguales de día y de noche. */
+  --slime-vivo: #7fbf1f;
+  --naranja: #f67f21;
+  --naranja-claro: #ff9a47;
+  --tinta: #26143f;
+  --claro: #ffffff;
+
+  --titulos: "Titan One", "Arial Black", sans-serif;
+  --textos: "Lexend Variable", "Segoe UI", sans-serif;
+  --margen: max(5vw, 16px);
+  --ancho: 1240px;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+:root[data-tema="noche"] {
+  color-scheme: dark;
+  --fondo: #170c28;
+  --superficie: #25163b;
+  --texto: #f3eefb;
+  --texto-suave: #bcaed2;
+  --borde: #7a5fa3;
+  --linea: #413058;
+  --slime: #37700f;
+  --oscuro: #4a2f74;
+  --oscuro-claro: #5f3f92;
+  --pie: #0f071c;
+  --velo: rgb(8 3 16 / 0.78);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 16px/1.55 var(--textos);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--titulos);
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 2px;
+}
+
+.contenido {
+  width: 100%;
+  max-width: calc(var(--ancho) + 2 * var(--margen));
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--naranja);
+  color: var(--tinta);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.boton:hover {
+  background: var(--naranja-claro);
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.boton--tinta {
+  background: var(--oscuro);
+  color: var(--claro);
+}
+
+.boton--tinta:hover {
+  background: var(--oscuro-claro);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

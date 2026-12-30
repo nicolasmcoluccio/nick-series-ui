@@ -1,0 +1,29 @@
+.ventana {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--superficie);
+  color: var(--texto);
+  outline: 0;
+}
+
+.ventana::backdrop {
+  background: var(--velo);
+}
+
+.ventana__cerrar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--oscuro);
+  color: var(--claro);
+  cursor: pointer;
+}

@@ -1,0 +1,53 @@
+.mis-series__titulo {
+  margin-bottom: 24px;
+  font-size: clamp(36px, 5vw, 60px);
+}
+
+.mis-series__estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.mis-series__estados button {
+  min-height: 46px;
+  padding: 8px 18px;
+  border: 2px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mis-series__estados button[aria-pressed="true"] {
+  border-color: var(--naranja);
+  background: var(--naranja);
+  color: var(--tinta);
+}
+
+.mis-series__estados span {
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+.mis-series__sesion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin-bottom: 20px;
+}
+
+.mis-series__sesion p {
+  margin: 0;
+}
+
+.mis-series__sesion button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}

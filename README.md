@@ -1,70 +1,85 @@
-# Getting Started with Create React App
+# Nick Series
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación web para descubrir series y llevar la cuenta de lo que estás viendo. Los datos y las imágenes vienen de [TMDB](https://www.themoviedb.org), con títulos, resúmenes y episodios en español.
 
-## Available Scripts
+![Página de inicio con buscador, series destacadas y filtros](docs/capturas/inicio.webp)
 
-In the project directory, you can run:
+## Qué se puede hacer
 
-### `npm start`
+- **Descubrir:** series conocidas para explorar apenas se entra, o «Sorprendeme», que elige una al azar.
+- **Buscar y filtrar:** búsqueda en vivo, filtros por género, estado y años, y orden por nombre o rating.
+- **Conocer cada serie:** ficha rápida y página propia con episodios y elenco.
+- **Seguir series:** pendientes, viendo y vistas, con el progreso por episodio y el próximo que toca ver.
+- **Enterarse de los estrenos:** próximos episodios de las series que estás viendo.
+- **Modo noche:** según el sistema o a elección.
+- **Probar la demo:** entra con series de ejemplo ya cargadas, sin registrarse.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Mis series | Página de una serie |
+|---|---|
+| ![Mis series, con próximos episodios y filtro por estado](docs/capturas/mis-series.webp) | ![Página de una serie en modo noche](docs/capturas/serie-noche.webp) |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+<p align="center">
+  <img src="docs/capturas/celular.webp" width="260" alt="Página de inicio en un celular" />
+  &nbsp;&nbsp;
+  <img src="docs/capturas/celular-noche.webp" width="260" alt="Progreso por episodio en un celular, en modo noche" />
+</p>
 
-### `npm test`
+## Cómo está hecho
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+React 18, React Router, TypeScript, Vite, Vitest y Testing Library. Los estilos son CSS propio, sin librerías de componentes. Se publica en Netlify.
 
-### `npm run build`
+- **API propia:** una función de Netlify consulta a TMDB, así el token nunca llega al navegador. También completa las traducciones que faltan y devuelve solo lo que la app usa.
+- **Datos del seguimiento:** se guardan en el navegador. Solo `src/almacen` sabe dónde, así que se puede pasar a un servidor sin tocar la interfaz.
+- **Ingreso:** es de muestra. Separa la demo de las series propias, pero no protege datos: por eso no pide contraseña.
+- **Direcciones para compartir:** cada serie y cada búsqueda tienen la suya, y se puede ir atrás y adelante.
+- **Rapidez:** la búsqueda espera a que se termine de escribir, y Netlify guarda las respuestas para no repetir pedidos a TMDB.
+- **Accesibilidad:** ventanas nativas con `<dialog>`, controles con etiqueta y colores con contraste medido en los dos modos.
+- **Tests:** cubren los recorridos principales y corren en GitHub en cada PR.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Cómo correrlo
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Necesitás Node.js 24 (también sirve la 22.13 o posterior de esa línea).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+También un [token de lectura de TMDB](https://www.themoviedb.org/settings/api), que es gratis. Va en un archivo `.env.local`, que no se sube al repositorio:
 
-### `npm run eject`
+```
+TMDB_TOKEN=tu_token
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm install
+npm run dev
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+La app queda en http://localhost:3000.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Levanta el entorno de desarrollo |
+| `npm test` | Corre los tests |
+| `npm run typecheck` | Revisa los tipos |
+| `npm run build` | Revisa los tipos y genera `dist/` |
+| `npm run preview` | Sirve el build localmente |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Para publicar en Netlify, el mismo `TMDB_TOKEN` se carga como variable de entorno del sitio.
 
-## Learn More
+## Estructura
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+netlify/functions/    Función que atiende /api
+servidor/             API propia sobre TMDB
+src/
+  api/                Llamadas a la API propia
+  almacen/            Guardado de la sesión y el seguimiento
+  components/         Componentes de la interfaz
+  componentsStyles/   Estilos por componente
+  contexto/           Sesión y seguimiento compartidos
+  hooks/              Búsqueda, pedidos a la API y tema
+  pages/              Páginas de la app
+  utils/              Filtros, fechas, progreso y demo
+  types.ts            Tipos compartidos
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Este producto usa la API de TMDB, pero no está avalado ni certificado por TMDB.

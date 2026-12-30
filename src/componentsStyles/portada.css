@@ -1,0 +1,117 @@
+.portada,
+.serie__banda {
+  position: relative;
+  /* Se superpone apenas con el encabezado para que no se vea una línea entre los dos. */
+  margin-top: -1px;
+  background: var(--slime);
+}
+
+/* El slime cae desde la portada sobre la sección siguiente. */
+.portada::after,
+.entrada__slime::after,
+.serie__banda::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% - 4px) 0 auto;
+  /* Un poco menos que la imagen, para que no asome una línea en el borde. */
+  height: 155px;
+  background: var(--slime);
+  mask: url("../media/imagenes/slime.svg") repeat-x center -2px / auto 160px;
+  pointer-events: none;
+}
+
+.portada + .lista,
+.serie__banda + .contenido {
+  padding-top: 170px;
+}
+
+.portada .contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 24px 40px;
+  padding-block: 20px 28px;
+}
+
+.portada h1 {
+  font-size: clamp(40px, 5.4vw, 72px);
+}
+
+.portada p {
+  max-width: 42ch;
+  margin: 14px 0 20px;
+  font-size: 18px;
+}
+
+.abanico {
+  display: flex;
+  justify-content: center;
+  padding-block: 14px;
+}
+
+.abanico__poster {
+  flex: 0 1 190px;
+  min-width: 0;
+  aspect-ratio: 210 / 295;
+  padding: 0;
+  border: 5px solid var(--claro);
+  border-radius: 16px;
+  background: var(--tinta);
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+button.abanico__poster {
+  cursor: pointer;
+}
+
+.abanico__poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.abanico__poster:nth-child(1) {
+  margin-right: -44px;
+  transform: rotate(-9deg) translateY(10px);
+}
+
+.abanico__poster:nth-child(2) {
+  z-index: 1;
+}
+
+.abanico__poster:nth-child(3) {
+  margin-left: -44px;
+  transform: rotate(9deg) translateY(10px);
+}
+
+button.abanico__poster:hover,
+button.abanico__poster:focus-visible {
+  z-index: 2;
+  transform: scale(1.06);
+}
+
+@media (max-width: 760px) {
+  .portada .contenido {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+
+  .abanico__poster {
+    flex-basis: 130px;
+    border-width: 4px;
+  }
+
+  .portada::after,
+  .serie__banda::after {
+    height: 92px;
+    mask-size: auto 96px;
+  }
+
+  .portada + .lista,
+  .serie__banda + .contenido {
+    padding-top: 110px;
+  }
+}

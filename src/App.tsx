@@ -1,0 +1,54 @@
+import { useEffect, useState } from "react";
+import { Route, Routes, useLocation, useNavigationType } from "react-router";
+import { traerSeriesDestacadas } from "./api/series";
+import type { Serie } from "./types";
+import { useBusquedaSeries } from "./hooks/useBusquedaSeries";
+import { useBusquedaUrl } from "./hooks/useBusquedaUrl";
+import { usePeticion } from "./hooks/usePeticion";
+import { FILTROS_VACIOS } from "./utils/filtros";
+import Header from "./components/Header";
+import FichaSerie from "./components/FichaSerie";
+import Footer from "./components/Footer";
+import Inicio from "./pages/Inicio";
+import MisSeries from "./pages/MisSeries";
+import NoEncontrada from "./pages/NoEncontrada";
+import PaginaSerie from "./pages/PaginaSerie";
+
+const SIN_SERIES: Serie[] = [];
+
+function App() {
+  const { busqueda, buscar } = useBusquedaUrl();
+  const [serieAbierta, setSerieAbierta] = useState<Serie | null>(null);
+  // Vive acá para que no se pierda al entrar a una serie y volver.
+  const [filtros, setFiltros] = useState(FILTROS_VACIOS);
+  const resultados = useBusquedaSeries(busqueda);
+  const { datos, estado, reintentar } = usePeticion("destacadas", traerSeriesDestacadas);
+  const destacadas = { series: datos ?? SIN_SERIES, estado: estado === "inexistente" ? "error" : estado, reintentar } as const;
+
+  const { pathname } = useLocation();
+  const tipoNavegacion = useNavigationType();
+  useEffect(() => {
+    setSerieAbierta(null);
+    // Al volver atrás el navegador restaura la posición; al avanzar se arranca desde arriba.
+    if (tipoNavegacion !== "POP") document.documentElement.scrollTop = 0;
+  }, [pathname]);
+
+  return (
+    <>
+      <Header busqueda={busqueda} onBuscar={buscar} />
+      <Routes>
+        <Route
+          path="/"
+          element={<Inicio termino={busqueda.trim()} destacadas={destacadas} resultados={resultados} filtros={filtros} setFiltros={setFiltros} onVerFicha={setSerieAbierta} />}
+        />
+        <Route path="/serie/:id" element={<PaginaSerie />} />
+        <Route path="/mis-series" element={<MisSeries />} />
+        <Route path="*" element={<NoEncontrada />} />
+      </Routes>
+      <Footer />
+      {serieAbierta && <FichaSerie serie={serieAbierta} onCerrar={() => setSerieAbierta(null)} />}
+    </>
+  );
+}
+
+export default App;
