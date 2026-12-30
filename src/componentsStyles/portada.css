@@ -22,37 +22,81 @@
 
 .portada .contenido {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   align-items: center;
   gap: 24px 40px;
-  padding-block: clamp(16px, 3vw, 40px);
+  padding-block: 20px 28px;
 }
 
 .portada h1 {
-  font-size: clamp(40px, 6vw, 76px);
+  font-size: clamp(40px, 5.4vw, 72px);
 }
 
 .portada p {
-  max-width: 34ch;
-  margin: 16px 0 0;
+  max-width: 42ch;
+  margin: 14px 0 20px;
   font-size: 18px;
 }
 
-.portada__logo {
+.abanico {
+  display: flex;
+  justify-content: center;
+  padding-block: 14px;
+}
+
+.abanico__poster {
+  flex: 0 1 190px;
+  min-width: 0;
+  aspect-ratio: 210 / 295;
+  padding: 0;
+  border: 5px solid var(--papel);
+  border-radius: 16px;
+  background: var(--tinta);
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+button.abanico__poster {
+  cursor: pointer;
+}
+
+.abanico__poster img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+}
+
+.abanico__poster:nth-child(1) {
+  margin-right: -44px;
+  transform: rotate(-9deg) translateY(10px);
+}
+
+.abanico__poster:nth-child(2) {
+  z-index: 1;
+}
+
+.abanico__poster:nth-child(3) {
+  margin-left: -44px;
+  transform: rotate(9deg) translateY(10px);
+}
+
+button.abanico__poster:hover,
+button.abanico__poster:focus-visible {
+  z-index: 2;
+  transform: scale(1.06);
 }
 
 @media (max-width: 760px) {
   .portada .contenido {
     grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-bottom: 12px;
   }
 
-  .portada__logo {
-    order: -1;
-    max-width: 420px;
-    margin-inline: auto;
+  .abanico__poster {
+    flex-basis: 130px;
+    border-width: 4px;
   }
 
   .portada::after {

@@ -88,6 +88,11 @@ select {
   background: var(--naranja-claro);
 }
 
+.boton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .boton--tinta {
   background: var(--tinta);
   color: var(--papel);

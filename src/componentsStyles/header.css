@@ -19,8 +19,9 @@
 
 .encabezado__logo img {
   display: block;
-  width: 128px;
-  height: 64px;
+  width: 168px;
+  height: 84px;
+  margin-block: -6px;
 }
 
 .encabezado__buscador {
@@ -60,8 +61,8 @@
   }
 
   .encabezado__logo img {
-    width: 104px;
-    height: 52px;
+    width: 124px;
+    height: 62px;
   }
 
   .encabezado__buscador {

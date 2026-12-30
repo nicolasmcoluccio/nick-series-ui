@@ -34,6 +34,15 @@ test("arranca con las destacadas por popularidad y las reemplaza al buscar", asy
   expect(nombres()).toHaveLength(3);
 });
 
+test("sorprendeme abre la ficha de una serie", async () => {
+  render(<App />);
+  const boton = screen.getByRole("button", { name: "Sorprendeme" });
+  expect(boton).toBeDisabled();
+  await screen.findByRole("button", { name: "Popular" });
+  await userEvent.click(boton);
+  expect(screen.getByRole("dialog", { name: /popular|poco vista/i })).toBeInTheDocument();
+});
+
 test("guarda y quita favoritas", async () => {
   render(<App />);
   const guardar = await screen.findByRole("button", { name: "Guardar Popular en Mis series" });
