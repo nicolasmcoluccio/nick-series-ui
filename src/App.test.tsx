@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import { MemoryRouter } from "react-router";
-import { SeguimientoProvider } from "./contexto/Seguimiento";
+import { SesionProvider } from "./contexto/Sesion";
 import App from "./App";
 
 const show = (id: number, name: string, weight: number, average: number) => ({ id, name, weight, genres: [], status: "Ended", premiered: null, ended: null, rating: { average }, network: null, webChannel: null, image: null, summary: null });
@@ -20,6 +20,7 @@ const DETALLE = {
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem("sesion", "personal");
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string) => ({
@@ -32,9 +33,9 @@ beforeEach(() => {
 const abrir = (direccion = "/") =>
   render(
     <MemoryRouter initialEntries={[direccion]}>
-      <SeguimientoProvider>
+      <SesionProvider>
         <App />
-      </SeguimientoProvider>
+      </SesionProvider>
     </MemoryRouter>
   );
 const nombres = () => screen.getAllByRole("listitem").map((tarjeta) => tarjeta.querySelector(".tarjeta__nombre")?.textContent);
@@ -145,4 +146,43 @@ test("muestra el próximo episodio de las series en emisión que se están viend
   const links = within(proximos.parentElement!).getAllByRole("link");
   expect(links).toHaveLength(1);
   expect(links[0]).toHaveTextContent(/En emisión.*T3 E1/);
+});
+
+test("sin sesión pide entrar, conserva las series propias y vuelve a la dirección pedida", async () => {
+  localStorage.removeItem("sesion");
+  localStorage.setItem("seguimiento", JSON.stringify([{ serie: show(2, "Popular", 1, 1), estado: "pendiente", vistos: [] }]));
+  abrir("/mis-series");
+  await userEvent.type(screen.getByRole("textbox", { name: "Tu nombre" }), "Nico{Enter}");
+  expect(screen.getByText("Hola, Nico")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Mis series 1" })).toBeInTheDocument();
+
+  await userEvent.click(screen.getByRole("button", { name: "Salir" }));
+  expect(screen.getByRole("textbox", { name: "Tu nombre" })).toHaveValue("Nico");
+  expect(JSON.parse(localStorage.getItem("seguimiento")!)).toHaveLength(1);
+});
+
+test("la demo carga series de ejemplo sin tocar las propias y se borra al salir", async () => {
+  localStorage.removeItem("sesion");
+  localStorage.setItem("seguimiento", "[]");
+  const api = vi.mocked(fetch).getMockImplementation()!;
+  vi.mocked(fetch).mockImplementation(async (url, opciones) => {
+    const id = Number(/shows\/(\d+)\?/.exec(String(url))?.[1]);
+    return id ? ({ ok: true, json: async () => ({ ...DETALLE, id, name: `Serie ${id}` }) } as Response) : api(url, opciones);
+  });
+  abrir("/mis-series");
+  await userEvent.click(screen.getByRole("button", { name: "Probar demo" }));
+  expect(await screen.findByRole("link", { name: "Mis series 6" })).toBeInTheDocument();
+  expect(localStorage.getItem("seguimiento")).toBe("[]");
+
+  await userEvent.click(screen.getByRole("button", { name: "Salir de la demo" }));
+  expect(localStorage.getItem("seguimiento-demo")).toBeNull();
+});
+
+test("si la demo no carga, avisa y deja reintentar", async () => {
+  localStorage.removeItem("sesion");
+  vi.mocked(fetch).mockRejectedValue(new Error("sin conexión"));
+  abrir();
+  await userEvent.click(screen.getByRole("button", { name: "Probar demo" }));
+  expect(await screen.findByText(/no pudimos preparar la demo/i)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Probar demo" })).toBeEnabled();
 });

@@ -30,3 +30,24 @@
   margin-left: 6px;
   font-weight: 400;
 }
+
+.mis-series__sesion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin-bottom: 20px;
+}
+
+.mis-series__sesion p {
+  margin: 0;
+}
+
+.mis-series__sesion button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}

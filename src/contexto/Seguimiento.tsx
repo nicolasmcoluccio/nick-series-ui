@@ -15,10 +15,10 @@ interface Seguimiento {
 
 const Contexto = createContext<Seguimiento | null>(null);
 
-export function SeguimientoProvider({ children }: { children: ReactNode }) {
-  const [seguidas, setSeguidas] = useState(leerSeguidas);
+export function SeguimientoProvider({ clave, children }: { clave?: string; children: ReactNode }) {
+  const [seguidas, setSeguidas] = useState(() => leerSeguidas(clave));
 
-  useEffect(() => guardarSeguidas(seguidas), [seguidas]);
+  useEffect(() => guardarSeguidas(seguidas, clave), [seguidas, clave]);
 
   const valor = useMemo<Seguimiento>(
     () => ({

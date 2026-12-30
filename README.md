@@ -12,6 +12,7 @@ Aplicación web para descubrir series y llevar la cuenta de lo que estás viendo
 - **Seguir series:** pendientes, viendo y vistas, con el progreso por episodio y el próximo que toca ver.
 - **Enterarse de los estrenos:** próximos episodios de las series que estás viendo.
 - **Modo noche:** según el sistema o a elección.
+- **Probar la demo:** entra con series de ejemplo ya cargadas, sin registrarse.
 
 | Mis series | Página de una serie |
 |---|---|
@@ -28,6 +29,7 @@ Aplicación web para descubrir series y llevar la cuenta de lo que estás viendo
 React 18, React Router, TypeScript, Vite, Vitest y Testing Library. Los estilos son CSS propio, sin librerías de componentes.
 
 - **Datos del seguimiento:** se guardan en el navegador. Solo `src/almacen` sabe dónde, así que se puede pasar a un servidor sin tocar la interfaz.
+- **Ingreso:** es de muestra. Separa la demo de las series propias, pero no protege datos: por eso no pide contraseña.
 - **Direcciones para compartir:** cada serie y cada búsqueda tienen la suya, y se puede ir atrás y adelante.
 - **Límite de la API:** TVMaze restringe la cantidad de pedidos, así que la búsqueda espera a que se termine de escribir, los episodios se reutilizan y los pedidos rechazados se reintentan.
 - **Contenido externo:** los resúmenes llegan como HTML y se limpian con DOMPurify antes de mostrarse.
@@ -58,12 +60,12 @@ La app queda en http://localhost:3000.
 ```
 src/
   api/                Llamadas a TVMaze
-  almacen/            Guardado del seguimiento
+  almacen/            Guardado de la sesión y el seguimiento
   components/         Componentes de la interfaz
   componentsStyles/   Estilos por componente
-  contexto/           Estado compartido del seguimiento
+  contexto/           Sesión y seguimiento compartidos
   hooks/              Búsqueda, pedidos a la API y tema
   pages/              Páginas de la app
-  utils/              Filtros, fechas y azar
+  utils/              Filtros, fechas, progreso y demo
   types.ts            Tipos compartidos
 ```
