@@ -1,13 +1,17 @@
-import React from "react";
+import type { Serie } from "../types";
 import "../componentsStyles/rowSerie.css";
 import imagenSerieSinImagen from "../media/imagenes/serie-sin-imagen.png";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Row, Col, Button, Image } from "react-bootstrap";
 
-function RowSerie({ seriesFavoritas, agregarSerie, serie }) {
-  //const [smShow, setSmShow] = useState(false);
+interface RowSerieProps {
+  seriesFavoritas: Serie[];
+  agregarSerie: (series: Serie[]) => void;
+  serie: Serie;
+}
 
-  const seleccionarSerie = (seriePorAgregar) => {
+function RowSerie({ seriesFavoritas, agregarSerie, serie }: RowSerieProps) {
+  const seleccionarSerie = (seriePorAgregar: Serie) => {
     let serie = seriesFavoritas.find((serie) => serie.id === seriePorAgregar.id);
     if (!serie) {
       let nuevaSerie = { ...seriePorAgregar };
@@ -15,11 +19,11 @@ function RowSerie({ seriesFavoritas, agregarSerie, serie }) {
     }
   };
 
-  const eliminarSerie = (seriePorEliminar) => {
+  const eliminarSerie = (seriePorEliminar: Serie) => {
     agregarSerie(seriesFavoritas.filter((serie) => serie.id !== seriePorEliminar.id));
   };
 
-  function verificarElementoEn(serieControl) {
+  function verificarElementoEn(serieControl: Serie) {
     return seriesFavoritas.find((serie) => serie.id === serieControl.id);
   }
 
@@ -33,7 +37,7 @@ function RowSerie({ seriesFavoritas, agregarSerie, serie }) {
           <Row className="titulo-serie-row">
             <h4>{serie.name}</h4>
           </Row>
-          <Row dangerouslySetInnerHTML={{ __html: serie.summary }}></Row>
+          <Row dangerouslySetInnerHTML={{ __html: serie.summary ?? "" }}></Row>
           <Row>
             <Col className="datos-extra-col">
               {serie.status && <div className="dato-extra">Estado: {serie.status}</div>}
