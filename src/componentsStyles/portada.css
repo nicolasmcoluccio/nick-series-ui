@@ -12,7 +12,8 @@
   inset: calc(100% - 4px) 0 auto;
   /* Un poco menos que la imagen, para que no asome una línea en el borde. */
   height: 155px;
-  background: url("../media/imagenes/slime.svg") repeat-x center -2px / auto 160px;
+  background: var(--slime);
+  mask: url("../media/imagenes/slime.svg") repeat-x center -2px / auto 160px;
   pointer-events: none;
 }
 
@@ -49,7 +50,7 @@
   min-width: 0;
   aspect-ratio: 210 / 295;
   padding: 0;
-  border: 5px solid var(--papel);
+  border: 5px solid var(--claro);
   border-radius: 16px;
   background: var(--tinta);
   overflow: hidden;
@@ -101,7 +102,7 @@ button.abanico__poster:focus-visible {
 
   .portada::after {
     height: 92px;
-    background-size: auto 96px;
+    mask-size: auto 96px;
   }
 
   .portada + .lista {

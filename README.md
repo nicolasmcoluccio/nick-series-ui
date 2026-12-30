@@ -10,6 +10,7 @@ Aplicación web para buscar series, filtrarlas y guardar las favoritas. Los dato
 - Filtros combinables por género, estado, año de estreno y año de finalización.
 - Orden por nombre o rating.
 - Ficha con el resumen y los datos de cada serie.
+- Modo noche, según el sistema o a elección.
 - Lista de favoritas guardada en el navegador.
 
 ## Tecnologías

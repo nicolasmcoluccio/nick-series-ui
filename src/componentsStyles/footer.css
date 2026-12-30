@@ -1,7 +1,7 @@
 .pie {
   margin-top: 80px;
-  background: var(--tinta);
-  color: var(--papel);
+  background: var(--pie);
+  color: var(--claro);
 }
 
 .pie .contenido {
@@ -25,5 +25,5 @@
 .pie a {
   display: inline-block;
   padding-block: 10px;
-  color: var(--slime);
+  color: var(--slime-vivo);
 }

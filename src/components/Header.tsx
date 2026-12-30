@@ -1,6 +1,7 @@
 import "../componentsStyles/header.css";
 import logoNick from "../media/iconos/logo-nick-series.png";
 import type { Serie } from "../types";
+import BotonTema from "./BotonTema";
 import SeriesFavoritas from "./SeriesFavoritas";
 
 interface HeaderProps {
@@ -20,7 +21,10 @@ function Header({ favoritas, onQuitarFavorita, busqueda, onBuscar }: HeaderProps
         <form className="encabezado__buscador" role="search" onSubmit={(e) => e.preventDefault()}>
           <input type="search" placeholder="Buscá una serie" aria-label="Buscar series" value={busqueda} onChange={(e) => onBuscar(e.target.value)} />
         </form>
-        <SeriesFavoritas favoritas={favoritas} onQuitar={onQuitarFavorita} />
+        <div className="encabezado__acciones">
+          <BotonTema />
+          <SeriesFavoritas favoritas={favoritas} onQuitar={onQuitarFavorita} />
+        </div>
       </div>
     </header>
   );

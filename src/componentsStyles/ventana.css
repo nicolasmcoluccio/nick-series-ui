@@ -3,13 +3,13 @@
   max-height: none;
   padding: 0;
   border: 0;
-  background: var(--papel);
-  color: var(--tinta);
+  background: var(--superficie);
+  color: var(--texto);
   outline: 0;
 }
 
 .ventana::backdrop {
-  background: rgb(38 20 63 / 0.72);
+  background: var(--velo);
 }
 
 .ventana__cerrar {
@@ -23,7 +23,7 @@
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: var(--tinta);
-  color: var(--papel);
+  background: var(--oscuro);
+  color: var(--claro);
   cursor: pointer;
 }
