@@ -1,13 +1,23 @@
-import React from "react";
 import "../componentsStyles/sectionListaSeries.css";
 import { useState, useEffect } from "react";
+import type { Serie } from "../types";
 import RowSerie from "./RowSerie";
 import BotonEstado from "./BotonEstado";
 import BotonGenero from "./BotonGenero";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Container, Col, Pagination, Row, Button, ButtonGroup } from "react-bootstrap";
 
-function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSerie, busquedaSerie, realizarBusquedaEnApi, listaSeriesPreFiltros }) {
+interface ListaSeriesProps {
+  listaSeries: Serie[];
+  editarListaSerie: (series: Serie[]) => void;
+  seriesFavoritas: Serie[];
+  agregarSerie: (series: Serie[]) => void;
+  busquedaSerie: string;
+  realizarBusquedaEnApi: (busqueda: string) => Promise<void>;
+  listaSeriesPreFiltros: Serie[];
+}
+
+function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSerie, busquedaSerie, realizarBusquedaEnApi, listaSeriesPreFiltros }: ListaSeriesProps) {
   const [tipoFiltro, editarTipoFiltro] = useState("");
   const [filtroFechaEstreno, editarFiltroFechaEstreno] = useState("");
   const [filtroFechaFinalizacion, editarFiltroFechaFinalizacion] = useState("");
@@ -22,9 +32,9 @@ function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSe
 
   useEffect(() => {
     if (filtroFechaEstreno) {
-      var seriesFiltradas = [];
-      for (var i = 0; i < listaSeriesPreFiltros.length; i++) {
-        if (listaSeriesPreFiltros[i].premiered && listaSeriesPreFiltros[i].premiered.includes(filtroFechaEstreno)) {
+      const seriesFiltradas: Serie[] = [];
+      for (let i = 0; i < listaSeriesPreFiltros.length; i++) {
+        if (listaSeriesPreFiltros[i].premiered?.includes(filtroFechaEstreno)) {
           seriesFiltradas.push(listaSeriesPreFiltros[i]);
         }
       }
@@ -35,9 +45,9 @@ function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSe
 
   useEffect(() => {
     if (filtroFechaFinalizacion) {
-      var seriesFiltradas = [];
-      for (var i = 0; i < listaSeriesPreFiltros.length; i++) {
-        if (listaSeriesPreFiltros[i].ended && listaSeriesPreFiltros[i].ended.includes(filtroFechaFinalizacion)) {
+      const seriesFiltradas: Serie[] = [];
+      for (let i = 0; i < listaSeriesPreFiltros.length; i++) {
+        if (listaSeriesPreFiltros[i].ended?.includes(filtroFechaFinalizacion)) {
           seriesFiltradas.push(listaSeriesPreFiltros[i]);
         }
       }
@@ -46,9 +56,9 @@ function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSe
     }
   }, [filtroFechaFinalizacion]);
 
-  const filtrarListaPorGenero = (genero) => {
-    var seriesFiltradas = [];
-    for (var i = 0; i < listaSeriesPreFiltros.length; i++) {
+  const filtrarListaPorGenero = (genero: string) => {
+    const seriesFiltradas: Serie[] = [];
+    for (let i = 0; i < listaSeriesPreFiltros.length; i++) {
       if (listaSeriesPreFiltros[i].genres.includes(genero)) {
         seriesFiltradas.push(listaSeriesPreFiltros[i]);
       }
@@ -57,10 +67,11 @@ function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSe
     setPaginaActual(1);
   };
 
-  const filtrarListaPorEstado = (estado) => {
-    var seriesFiltradas = [];
-    for (var i = 0; i < listaSeriesPreFiltros.length; i++) {
-      if (estado.includes(listaSeriesPreFiltros[i].status)) {
+  const filtrarListaPorEstado = (estado: string) => {
+    const seriesFiltradas: Serie[] = [];
+    for (let i = 0; i < listaSeriesPreFiltros.length; i++) {
+      const { status } = listaSeriesPreFiltros[i];
+      if (status && estado.includes(status)) {
         seriesFiltradas.push(listaSeriesPreFiltros[i]);
       }
     }
@@ -70,7 +81,7 @@ function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSe
 
   const ordenarListaPorRating = () => {
     const listaOrdenada = [...listaSeries];
-    listaOrdenada.sort((a, b) => b.rating.average - a.rating.average);
+    listaOrdenada.sort((a, b) => (b.rating.average ?? 0) - (a.rating.average ?? 0));
     editarListaSerie(listaOrdenada);
     setPaginaActual(1);
   };
@@ -147,8 +158,7 @@ function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSe
           </Row>
           <Row>
             <Col>
-              {listaPaginada.map((serie, index) => {
-                const globalIndex = (paginaActual - 1) * seriesPorPagina + index + 1;
+              {listaPaginada.map((serie) => {
                 return <RowSerie key={serie.id} seriesFavoritas={seriesFavoritas} agregarSerie={agregarSerie} serie={serie} />;
               })}
             </Col>

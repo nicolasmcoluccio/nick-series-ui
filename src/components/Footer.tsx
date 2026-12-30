@@ -1,4 +1,3 @@
-import React from "react";
 import "../componentsStyles/footer.css";
 import logoNick from "../media/iconos/logo-nick-series.png";
 import logoTvMaze from "../media/iconos/logo-tvmaze-api.png";

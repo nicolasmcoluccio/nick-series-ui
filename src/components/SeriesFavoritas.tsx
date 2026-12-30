@@ -1,29 +1,17 @@
 import "../componentsStyles/seriesFavoritas.css";
 import { useState } from "react";
+import type { Serie } from "../types";
 import RowSerie from "./RowSerie";
-import { Table, Button, Container, Row, Col, Offcanvas } from "react-bootstrap";
+import { Button, Container, Col, Offcanvas } from "react-bootstrap";
 
-function SeriesFavoritas({ seriesFavoritas, agregarSerie }) {
-  // Funcion para borrar producto
-  const quitarSerie = (id) => {
-    agregarSerie(seriesFavoritas.filter((serie) => serie.id !== id));
-  };
+interface SeriesFavoritasProps {
+  seriesFavoritas: Serie[];
+  agregarSerie: (series: Serie[]) => void;
+}
 
+function SeriesFavoritas({ seriesFavoritas, agregarSerie }: SeriesFavoritasProps) {
   // Hook para ver series favoritas
   const [show, setShow] = useState(false);
-
-  const listarSeries = (seriesFavoritas) => {
-    return seriesFavoritas.map((serie) => (
-      <tr key={serie.id}>
-        <td>{serie.name}</td>
-        <td>
-          <Button variant="danger" onClick={() => quitarSerie(serie.id)}>
-            X
-          </Button>
-        </td>
-      </tr>
-    ));
-  };
 
   return (
     <>

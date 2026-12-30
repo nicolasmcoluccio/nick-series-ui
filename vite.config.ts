@@ -6,7 +6,7 @@ export default defineConfig({
   server: { port: 3000 },
   test: {
     environment: "jsdom",
-    setupFiles: "./src/setupTests.js",
+    setupFiles: "./src/setupTests.ts",
     restoreMocks: true,
     unstubGlobals: true,
   },

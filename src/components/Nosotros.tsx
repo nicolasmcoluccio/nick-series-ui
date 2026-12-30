@@ -1,4 +1,3 @@
-import React from "react";
 import "../componentsStyles/sectionNosotros.css";
 import logoNick from "../media/iconos/logo-nick-series.png";
 import "bootstrap/dist/css/bootstrap.min.css";
