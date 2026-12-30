@@ -1,14 +1,11 @@
 import "../componentsStyles/footer.css";
 import logoNick from "../media/iconos/logo-nick-series.png";
 import logoTvMaze from "../media/iconos/logo-tvmaze-api.png";
-import instagramLogo from "../media/iconos/instagram.svg";
-import twitterLogo from "../media/iconos/twitter.svg";
-import facebookLogo from "../media/iconos/facebook.svg";
 import { Container, Row, Col } from "react-bootstrap";
 
 export const Footer = () => {
   return (
-    <footer id="redes">
+    <footer id="contacto">
       <Container>
         <Row>
           <Col md={4} className="col-footer">
@@ -20,30 +17,17 @@ export const Footer = () => {
             <a href="#series">Series</a>
           </Col>
           <Col md={4} className="col-footer pt-4">
-            <h4>Redes Sociales</h4>
-            <Col className="redes-footer">
-              <a href="https://www.facebook.com/Virbela/" target="_blank">
-                <img className="icon-red-social" src={facebookLogo} />
-                Facebook
-              </a>
-
-              <a href="https://twitter.com/VirbelaHQ" target="_blank">
-                <img className="icon-red-social" src={twitterLogo} />
-                Twitter
-              </a>
-
-              <a href="https://www.instagram.com/virbelahq/" target="_blank">
-                <img className="icon-red-social" src={instagramLogo} />
-                Instagram
-              </a>
-            </Col>
+            <h4>Contacto</h4>
+            <a href="https://github.com/nicolasmcoluccio" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
           </Col>
         </Row>
         <Row>
           <Col className="derechos-footer">
             <span>© 2023 Nick Series - Powered by</span>
-            <a className="powered-footer" href="https://www.tvmaze.com/api/" target="_blank">
-              <img className="icon-powered" src={logoTvMaze} />
+            <a className="powered-footer" href="https://www.tvmaze.com/api/" target="_blank" rel="noreferrer">
+              <img className="icon-powered" src={logoTvMaze} alt="TVMaze" />
             </a>
           </Col>
         </Row>

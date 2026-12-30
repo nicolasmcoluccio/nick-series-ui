@@ -37,7 +37,7 @@ function Header({ seriesFavoritas, agregarSerie, busquedaSerie, modificarBusqued
           <Nav className="me-auto my-2 my-lg-0 items-nav" navbarScroll>
             <Nav.Link href="#nosotros">Nosotros</Nav.Link>
             <Nav.Link href="#series">Series</Nav.Link>
-            <Nav.Link href="#redes">Redes</Nav.Link>
+            <Nav.Link href="#contacto">Contacto</Nav.Link>
             <Nav.Link href="#misSeries">
               <SeriesFavoritas seriesFavoritas={seriesFavoritas} agregarSerie={agregarSerie} />
             </Nav.Link>
