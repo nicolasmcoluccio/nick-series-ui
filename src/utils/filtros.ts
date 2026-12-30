@@ -21,6 +21,8 @@ export const GENEROS = [
   { valor: "Romance", etiqueta: "Romance" },
   { valor: "Crime", etiqueta: "Crimen" },
   { valor: "Thriller", etiqueta: "Thriller" },
+  { valor: "Horror", etiqueta: "Terror" },
+  { valor: "Mystery", etiqueta: "Misterio" },
   { valor: "Supernatural", etiqueta: "Sobrenatural" },
   { valor: "Science-Fiction", etiqueta: "Ciencia ficción" },
   { valor: "Children", etiqueta: "Niños" },
@@ -30,10 +32,14 @@ export const GENEROS = [
 ];
 
 export const ESTADOS = [
-  { valor: "desarrollo", etiqueta: "Desarrollo", estadosApi: ["In Development"] },
-  { valor: "emision", etiqueta: "Emisión", estadosApi: ["Running", "To Be Determined"] },
+  { valor: "desarrollo", etiqueta: "En desarrollo", estadosApi: ["In Development"] },
+  { valor: "emision", etiqueta: "En emisión", estadosApi: ["Running", "To Be Determined"] },
   { valor: "finalizada", etiqueta: "Finalizada", estadosApi: ["Ended"] },
 ];
+
+/** Traducen los valores de la API. Si no hay traducción, muestran el valor original. */
+export const etiquetaGenero = (genero: string) => GENEROS.find(({ valor }) => valor === genero)?.etiqueta ?? genero;
+export const etiquetaEstado = (estado: string) => ESTADOS.find(({ estadosApi }) => estadosApi.includes(estado))?.etiqueta ?? estado;
 
 /** Devuelve las series que cumplen todos los filtros, en el orden elegido y sin modificar la lista original. */
 export function aplicarFiltros(series: Serie[], { genero, estado, anioEstreno, anioFin, orden }: Filtros): Serie[] {
