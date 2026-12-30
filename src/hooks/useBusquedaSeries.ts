@@ -12,6 +12,7 @@ const SIN_SERIES: Serie[] = [];
 export function useBusquedaSeries(busqueda: string) {
   const [series, setSeries] = useState<Serie[]>(SIN_SERIES);
   const [estado, setEstado] = useState<EstadoBusqueda>("inactiva");
+  const [intento, setIntento] = useState(0);
   const termino = busqueda.trim();
 
   useEffect(() => {
@@ -42,7 +43,7 @@ export function useBusquedaSeries(busqueda: string) {
       clearTimeout(temporizador);
       controlador.abort();
     };
-  }, [termino]);
+  }, [termino, intento]);
 
-  return { series, estado };
+  return { series, estado, reintentar: () => setIntento((actual) => actual + 1) };
 }

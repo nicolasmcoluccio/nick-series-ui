@@ -7,11 +7,12 @@ Aplicación web para buscar series, filtrarlas y guardar las favoritas. Los dato
 - Búsqueda en vivo por nombre.
 - Filtros combinables por género, estado, año de estreno y año de finalización.
 - Orden por nombre o rating.
+- Ficha con el resumen y los datos de cada serie.
 - Lista de favoritas guardada en el navegador.
 
 ## Tecnologías
 
-React 18, TypeScript, Vite, React-Bootstrap, Vitest y Testing Library.
+React 18, TypeScript, Vite, Vitest y Testing Library.
 
 ## Cómo correrlo
 

@@ -51,13 +51,18 @@ test("no llama a la API sin texto y limpia los resultados", async () => {
   rerender({ q: "  " });
   await esperar();
   expect(fetchMock).toHaveBeenCalledTimes(1);
-  expect(result.current).toEqual({ series: [], estado: "inactiva" });
+  expect(result.current).toMatchObject({ series: [], estado: "inactiva" });
 });
 
-test("informa el error de la API", async () => {
+test("informa el error de la API y permite reintentar", async () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
   fetchMock.mockResolvedValue({ ok: false, status: 429 });
   const { result } = buscar("lost");
   await esperar();
   expect(result.current.estado).toBe("error");
+
+  fetchMock.mockResolvedValue(respuesta("Lost"));
+  act(() => result.current.reintentar());
+  await esperar();
+  expect(result.current).toMatchObject({ estado: "lista", series: [{ name: "Lost" }] });
 });
