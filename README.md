@@ -13,6 +13,7 @@ Aplicación web para buscar series, filtrarlas y guardar las favoritas. Los dato
 - Modo noche, según el sistema o a elección.
 - «Mis series»: pendientes, viendo y vistas, guardadas en el navegador.
 - Progreso por episodio, con el próximo que toca ver.
+- Próximos episodios de las series que estás viendo.
 
 ## Tecnologías
 

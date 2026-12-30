@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import { MemoryRouter } from "react-router";
@@ -24,7 +24,7 @@ beforeEach(() => {
     "fetch",
     vi.fn(async (url: string) => ({
       ok: true,
-      json: async () => (url.includes("/shows/2?") ? DETALLE : url.includes("/shows/2/episodes") ? DETALLE._embedded.episodes : url.includes("/search/") ? [{ score: 1, show: show(9, "Lost", 90, 8) }] : [show(1, "Poco vista", 10, 9), show(2, "Popular", 100, 7), show(3, "Popular y mejor", 100, 9)]),
+      json: async () => (url.includes("/shows/77/episodes") ? [{ id: 771, name: "Estreno", season: 3, number: 1, airstamp: "2999-01-01T12:00:00Z", runtime: 40 }] : url.includes("/shows/2?") ? DETALLE : url.includes("/shows/2/episodes") ? DETALLE._embedded.episodes : url.includes("/search/") ? [{ score: 1, show: show(9, "Lost", 90, 8) }] : [show(1, "Poco vista", 10, 9), show(2, "Popular", 100, 7), show(3, "Popular y mejor", 100, 9)]),
     }))
   );
 });
@@ -135,4 +135,14 @@ test("avisa antes de quitar una serie con progreso", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Quitar" }));
   expect(confirmar).toHaveBeenCalledOnce();
   expect(screen.getByRole("link", { name: "Mis series 1" })).toBeInTheDocument();
+});
+
+test("muestra el próximo episodio de las series en emisión que se están viendo", async () => {
+  const seguida = (id: number, name: string, status: string, estado: string) => ({ serie: { ...show(id, name, 1, 1), status }, estado, vistos: [] });
+  localStorage.setItem("seguimiento", JSON.stringify([seguida(77, "En emisión", "Running", "viendo"), seguida(2, "Popular", "Ended", "viendo")]));
+  abrir("/mis-series");
+  const proximos = await screen.findByRole("heading", { name: "Próximos episodios" });
+  const links = within(proximos.parentElement!).getAllByRole("link");
+  expect(links).toHaveLength(1);
+  expect(links[0]).toHaveTextContent(/En emisión.*T3 E1/);
 });

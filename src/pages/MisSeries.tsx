@@ -4,6 +4,7 @@ import "../componentsStyles/misSeries.css";
 import { ESTADOS_SEGUIMIENTO, type EstadoSeguimiento } from "../almacen/seguimiento";
 import Aviso from "../components/Aviso";
 import ProgresoTarjeta from "../components/ProgresoTarjeta";
+import ProximosEpisodios from "../components/ProximosEpisodios";
 import TarjetaSerie from "../components/TarjetaSerie";
 import { useSeguimiento } from "../contexto/Seguimiento";
 import { useTitulo } from "../hooks/useTitulo";
@@ -32,6 +33,7 @@ function MisSeries() {
         </Aviso>
       ) : (
         <>
+          <ProximosEpisodios seguidas={seguidas} />
           <div className="mis-series__estados" role="group" aria-label="Filtrar por estado">
             {ESTADOS_SEGUIMIENTO.map(({ valor, plural }) => (
               <button key={valor} type="button" aria-pressed={elegido === valor} onClick={() => setElegido(valor)}>
