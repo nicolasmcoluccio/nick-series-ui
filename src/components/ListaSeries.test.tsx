@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { expect, test, vi } from "vitest";
+import { SeguimientoProvider } from "../contexto/Seguimiento";
 import type { Serie } from "../types";
 import { FILTROS_VACIOS } from "../utils/filtros";
 import ListaSeries, { SERIES_POR_TANDA } from "./ListaSeries";
@@ -13,10 +14,10 @@ type Props = Parameters<typeof ListaSeries>[0];
 
 function Lista(props: Partial<Props>) {
   const [filtros, setFiltros] = useState(FILTROS_VACIOS);
-  return <ListaSeries titulo="Series" series={SERIES} estado="lista" onReintentar={() => {}} esFavorita={() => false} onAlternarFavorita={() => {}} onVerFicha={() => {}} filtros={filtros} setFiltros={setFiltros} {...props} />;
+  return <ListaSeries titulo="Series" series={SERIES} estado="lista" onReintentar={() => {}} onVerFicha={() => {}} filtros={filtros} setFiltros={setFiltros} {...props} />;
 }
 
-const mostrar = (props: Partial<Props> = {}) => render(<Lista {...props} />);
+const mostrar = (props: Partial<Props> = {}) => render(<Lista {...props} />, { wrapper: SeguimientoProvider });
 const tarjetas = () => screen.queryAllByRole("listitem");
 
 test("muestra más series a pedido", async () => {

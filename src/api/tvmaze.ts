@@ -16,7 +16,7 @@ async function pedir<T>(ruta: string, signal?: AbortSignal): Promise<T> {
   return respuesta.json();
 }
 
-// Solo se conservan los campos que usa la app, porque las favoritas se guardan en localStorage.
+// Solo se conservan los campos que usa la app, porque las series seguidas se guardan en el navegador.
 const aSerie = (show: SerieApi): Serie => ({
   id: show.id,
   name: show.name,

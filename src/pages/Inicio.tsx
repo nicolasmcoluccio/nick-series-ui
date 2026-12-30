@@ -18,12 +18,10 @@ interface InicioProps {
   resultados: Listado;
   filtros: Filtros;
   setFiltros: Dispatch<SetStateAction<Filtros>>;
-  esFavorita: (serie: Serie) => boolean;
-  onAlternarFavorita: (serie: Serie) => void;
   onVerFicha: (serie: Serie) => void;
 }
 
-function Inicio({ termino, destacadas, resultados, filtros, setFiltros, esFavorita, onAlternarFavorita, onVerFicha }: InicioProps) {
+function Inicio({ termino, destacadas, resultados, filtros, setFiltros, onVerFicha }: InicioProps) {
   const { series, estado, reintentar } = termino ? resultados : destacadas;
   useTitulo(termino);
 
@@ -37,8 +35,6 @@ function Inicio({ termino, destacadas, resultados, filtros, setFiltros, esFavori
         onReintentar={reintentar}
         filtros={filtros}
         setFiltros={setFiltros}
-        esFavorita={esFavorita}
-        onAlternarFavorita={onAlternarFavorita}
         onVerFicha={onVerFicha}
       />
     </>

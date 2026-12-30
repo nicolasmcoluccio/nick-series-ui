@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import { MemoryRouter } from "react-router";
+import { SeguimientoProvider } from "./contexto/Seguimiento";
 import App from "./App";
 
 const show = (id: number, name: string, weight: number, average: number) => ({ id, name, weight, genres: [], status: "Ended", premiered: null, ended: null, rating: { average }, network: null, webChannel: null, image: null, summary: null });
@@ -31,7 +32,9 @@ beforeEach(() => {
 const abrir = (direccion = "/") =>
   render(
     <MemoryRouter initialEntries={[direccion]}>
-      <App />
+      <SeguimientoProvider>
+        <App />
+      </SeguimientoProvider>
     </MemoryRouter>
   );
 const nombres = () => screen.getAllByRole("listitem").map((tarjeta) => tarjeta.querySelector(".tarjeta__nombre")?.textContent);
@@ -61,15 +64,23 @@ test("sorprendeme abre la ficha de una serie", async () => {
   expect(screen.getByRole("dialog", { name: /popular|poco vista/i })).toBeInTheDocument();
 });
 
-test("guarda y quita favoritas", async () => {
+test("sigue una serie: la agrega, cambia su estado y la quita", async () => {
   abrir();
-  const guardar = await screen.findByRole("button", { name: "Guardar Popular en Mis series" });
-  await userEvent.click(guardar);
-  expect(guardar).toHaveAttribute("aria-pressed", "true");
-  expect(JSON.parse(localStorage.getItem("seriesFavoritas")!)).toMatchObject([{ id: 2 }]);
+  await userEvent.click(await screen.findByRole("button", { name: "Agregar Popular a Mis series" }));
+  await userEvent.click(screen.getByRole("button", { name: "Popular está en Mis series (Pendiente). Cambiar" }));
+  await userEvent.click(screen.getByRole("button", { name: "Viendo" }));
+  expect(JSON.parse(localStorage.getItem("seguimiento")!)).toMatchObject([{ serie: { id: 2 }, estado: "viendo" }]);
+  await userEvent.click(screen.getByRole("button", { name: "Cerrar" }));
 
-  await userEvent.click(guardar);
-  expect(localStorage.getItem("seriesFavoritas")).toBe("[]");
+  await userEvent.click(screen.getByRole("link", { name: "Mis series 1" }));
+  expect(screen.getByRole("button", { name: "Viendo 1" })).toHaveAttribute("aria-pressed", "true");
+  await userEvent.click(screen.getByRole("button", { name: "Pendientes 0" }));
+  expect(screen.queryByRole("link", { name: "Popular" })).not.toBeInTheDocument();
+
+  await userEvent.click(screen.getByRole("button", { name: "Viendo 1" }));
+  await userEvent.click(screen.getByRole("link", { name: "Popular" }));
+  await userEvent.click(await screen.findByRole("button", { name: "Quitar" }));
+  expect(screen.getByRole("link", { name: "Mis series 0" })).toBeInTheDocument();
 });
 
 test("abre una búsqueda desde la dirección", async () => {

@@ -4,20 +4,19 @@ import { traerSeriesDestacadas } from "./api/tvmaze";
 import type { Serie } from "./types";
 import { useBusquedaSeries } from "./hooks/useBusquedaSeries";
 import { useBusquedaUrl } from "./hooks/useBusquedaUrl";
-import { useFavoritas } from "./hooks/useFavoritas";
 import { usePeticion } from "./hooks/usePeticion";
 import { FILTROS_VACIOS } from "./utils/filtros";
 import Header from "./components/Header";
 import FichaSerie from "./components/FichaSerie";
 import Footer from "./components/Footer";
 import Inicio from "./pages/Inicio";
+import MisSeries from "./pages/MisSeries";
 import NoEncontrada from "./pages/NoEncontrada";
 import PaginaSerie from "./pages/PaginaSerie";
 
 const SIN_SERIES: Serie[] = [];
 
 function App() {
-  const { favoritas, esFavorita, alternarFavorita } = useFavoritas();
   const { busqueda, buscar } = useBusquedaUrl();
   const [serieAbierta, setSerieAbierta] = useState<Serie | null>(null);
   // Vive acá para que no se pierda al entrar a una serie y volver.
@@ -36,17 +35,18 @@ function App() {
 
   return (
     <>
-      <Header favoritas={favoritas} onQuitarFavorita={alternarFavorita} busqueda={busqueda} onBuscar={buscar} />
+      <Header busqueda={busqueda} onBuscar={buscar} />
       <Routes>
         <Route
           path="/"
-          element={<Inicio termino={busqueda.trim()} destacadas={destacadas} resultados={resultados} filtros={filtros} setFiltros={setFiltros} esFavorita={esFavorita} onAlternarFavorita={alternarFavorita} onVerFicha={setSerieAbierta} />}
+          element={<Inicio termino={busqueda.trim()} destacadas={destacadas} resultados={resultados} filtros={filtros} setFiltros={setFiltros} onVerFicha={setSerieAbierta} />}
         />
-        <Route path="/serie/:id" element={<PaginaSerie esFavorita={esFavorita} onAlternarFavorita={alternarFavorita} />} />
+        <Route path="/serie/:id" element={<PaginaSerie />} />
+        <Route path="/mis-series" element={<MisSeries />} />
         <Route path="*" element={<NoEncontrada />} />
       </Routes>
       <Footer />
-      {serieAbierta && <FichaSerie serie={serieAbierta} esFavorita={esFavorita(serieAbierta)} onAlternarFavorita={alternarFavorita} onCerrar={() => setSerieAbierta(null)} />}
+      {serieAbierta && <FichaSerie serie={serieAbierta} onCerrar={() => setSerieAbierta(null)} />}
     </>
   );
 }

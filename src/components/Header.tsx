@@ -1,18 +1,17 @@
 import "../componentsStyles/header.css";
 import { Link } from "react-router";
 import logoNick from "../media/iconos/logo-nick-series.png";
-import type { Serie } from "../types";
+import { useSeguimiento } from "../contexto/Seguimiento";
 import BotonTema from "./BotonTema";
-import SeriesFavoritas from "./SeriesFavoritas";
 
 interface HeaderProps {
-  favoritas: Serie[];
-  onQuitarFavorita: (serie: Serie) => void;
   busqueda: string;
   onBuscar: (busqueda: string) => void;
 }
 
-function Header({ favoritas, onQuitarFavorita, busqueda, onBuscar }: HeaderProps) {
+function Header({ busqueda, onBuscar }: HeaderProps) {
+  const { seguidas } = useSeguimiento();
+
   return (
     <header className="encabezado">
       <div className="contenido">
@@ -24,7 +23,9 @@ function Header({ favoritas, onQuitarFavorita, busqueda, onBuscar }: HeaderProps
         </form>
         <div className="encabezado__acciones">
           <BotonTema />
-          <SeriesFavoritas favoritas={favoritas} onQuitar={onQuitarFavorita} />
+          <Link className="boton boton--tinta" to="/mis-series">
+            Mis series <span className="contador">{seguidas.length}</span>
+          </Link>
         </div>
       </div>
     </header>

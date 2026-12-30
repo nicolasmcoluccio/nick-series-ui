@@ -15,12 +15,10 @@ interface ListaSeriesProps {
   onReintentar: () => void;
   filtros: Filtros;
   setFiltros: Dispatch<SetStateAction<Filtros>>;
-  esFavorita: (serie: Serie) => boolean;
-  onAlternarFavorita: (serie: Serie) => void;
   onVerFicha: (serie: Serie) => void;
 }
 
-function ListaSeries({ titulo, series, estado, onReintentar, filtros, setFiltros, esFavorita, onAlternarFavorita, onVerFicha }: ListaSeriesProps) {
+function ListaSeries({ titulo, series, estado, onReintentar, filtros, setFiltros, onVerFicha }: ListaSeriesProps) {
   const [cantidad, setCantidad] = useState(SERIES_POR_TANDA);
 
   const seriesFiltradas = useMemo(() => aplicarFiltros(series, filtros), [series, filtros]);
@@ -98,7 +96,7 @@ function ListaSeries({ titulo, series, estado, onReintentar, filtros, setFiltros
       ) : (
         <ul className="grilla">
           {seriesFiltradas.slice(0, cantidad).map((serie) => (
-            <TarjetaSerie key={serie.id} serie={serie} esFavorita={esFavorita(serie)} onAlternarFavorita={onAlternarFavorita} onVerFicha={onVerFicha} />
+            <TarjetaSerie key={serie.id} serie={serie} onVerFicha={onVerFicha} />
           ))}
         </ul>
       )}
