@@ -4,14 +4,10 @@ import { afterEach } from "vitest";
 
 afterEach(cleanup);
 
-// jsdom no implementa matchMedia y el Offcanvas de react-bootstrap lo necesita.
-window.matchMedia = (query) => ({
-  onchange: null,
-  dispatchEvent: () => false,
-  matches: false,
-  media: query,
-  addEventListener: () => {},
-  removeEventListener: () => {},
-  addListener: () => {},
-  removeListener: () => {},
-});
+// jsdom no implementa las ventanas modales nativas.
+HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
+HTMLDialogElement.prototype.close = function () {
+  this.open = false;
+};

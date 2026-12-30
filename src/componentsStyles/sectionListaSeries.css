@@ -1,8 +1,7 @@
 .container-lista-series {
-  color: rgb(212, 212, 212);
+  color: var(--tinta);
 
   text-align: justify;
-  padding-top: 100px;
   margin-bottom: 50px;
 }
 

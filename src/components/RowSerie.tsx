@@ -2,7 +2,6 @@ import DOMPurify from "dompurify";
 import type { Serie } from "../types";
 import "../componentsStyles/rowSerie.css";
 import imagenSerieSinImagen from "../media/imagenes/serie-sin-imagen.png";
-import "bootstrap/dist/css/bootstrap.min.css";
 import { Row, Col, Button, Image } from "react-bootstrap";
 
 interface RowSerieProps {

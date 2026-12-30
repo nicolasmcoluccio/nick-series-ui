@@ -1,41 +1,50 @@
-.offcanvas {
-  background-color: #272d32;
-  color: white;
-  text-transform: uppercase;
-  font-weight: bold;
-  width: 600px !important;
+.favoritas {
+  width: min(440px, 100vw);
+  height: 100dvh;
+  margin: 0 0 0 auto;
+  overflow-y: auto;
 }
 
-.offcanvas-title {
-  background-color: #f47e20;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-radius: 10px;
+.favoritas__titulo {
+  padding: 22px 72px 20px 24px;
+  background: var(--slime);
+  font-size: 28px;
 }
 
-.series-favoritas-col div {
-  display: flex;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 450;
-  align-content: flex-start;
-}
-
-.series-favoritas-col div button {
-  padding: 4px;
+.favoritas ul {
   margin: 0;
+  padding: 8px 24px 24px;
+  list-style: none;
 }
 
-.series-favoritas-col div .imagen-serie-col img {
-  width: 100px;
-  height: 180px;
+.favoritas li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--linea);
 }
 
-.series-favoritas-col div .datos-serie-col .datos-extra-col {
-  display: none;
+.favoritas li img {
+  display: block;
+  width: 64px;
+  aspect-ratio: 210 / 295;
+  border-radius: 8px;
+  object-fit: cover;
 }
 
-.series-favoritas-col .agregar-serie-col {
-  padding: 0;
+.favoritas__quitar {
+  min-height: 44px;
+  padding-inline: 8px;
   border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.favoritas__vacia {
+  margin: 0;
+  padding: 24px;
 }
