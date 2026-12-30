@@ -17,8 +17,13 @@ export interface Serie {
   summary: string | null;
 }
 
+/** Serie tal como la devuelve TVMaze. `weight` es su popularidad, de 0 a 100. */
+export interface SerieApi extends Serie {
+  weight: number;
+}
+
 /** Elemento que devuelve https://api.tvmaze.com/search/shows */
 export interface ResultadoBusqueda {
   score: number;
-  show: Serie;
+  show: SerieApi;
 }

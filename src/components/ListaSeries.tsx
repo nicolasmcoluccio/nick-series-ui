@@ -3,7 +3,6 @@ import "../componentsStyles/listaSeries.css";
 import type { EstadoBusqueda } from "../hooks/useBusquedaSeries";
 import type { Serie } from "../types";
 import { aplicarFiltros, ESTADOS, FILTROS_VACIOS, GENEROS, type Filtros, type Orden } from "../utils/filtros";
-import FichaSerie from "./FichaSerie";
 import TarjetaSerie from "./TarjetaSerie";
 
 export const SERIES_POR_TANDA = 24;
@@ -15,12 +14,12 @@ interface ListaSeriesProps {
   onReintentar: () => void;
   esFavorita: (serie: Serie) => boolean;
   onAlternarFavorita: (serie: Serie) => void;
+  onVerFicha: (serie: Serie) => void;
 }
 
-function ListaSeries({ titulo, series, estado, onReintentar, esFavorita, onAlternarFavorita }: ListaSeriesProps) {
+function ListaSeries({ titulo, series, estado, onReintentar, esFavorita, onAlternarFavorita, onVerFicha }: ListaSeriesProps) {
   const [filtros, setFiltros] = useState<Filtros>(FILTROS_VACIOS);
   const [cantidad, setCantidad] = useState(SERIES_POR_TANDA);
-  const [serieAbierta, setSerieAbierta] = useState<Serie | null>(null);
 
   const seriesFiltradas = useMemo(() => aplicarFiltros(series, filtros), [series, filtros]);
 
@@ -104,7 +103,7 @@ function ListaSeries({ titulo, series, estado, onReintentar, esFavorita, onAlter
       ) : (
         <ul className="grilla">
           {seriesFiltradas.slice(0, cantidad).map((serie) => (
-            <TarjetaSerie key={serie.id} serie={serie} esFavorita={esFavorita(serie)} onAlternarFavorita={onAlternarFavorita} onVerFicha={setSerieAbierta} />
+            <TarjetaSerie key={serie.id} serie={serie} esFavorita={esFavorita(serie)} onAlternarFavorita={onAlternarFavorita} onVerFicha={onVerFicha} />
           ))}
         </ul>
       )}
@@ -114,8 +113,6 @@ function ListaSeries({ titulo, series, estado, onReintentar, esFavorita, onAlter
           Ver más series
         </button>
       )}
-
-      {serieAbierta && <FichaSerie serie={serieAbierta} esFavorita={esFavorita(serieAbierta)} onAlternarFavorita={onAlternarFavorita} onCerrar={() => setSerieAbierta(null)} />}
     </main>
   );
 }

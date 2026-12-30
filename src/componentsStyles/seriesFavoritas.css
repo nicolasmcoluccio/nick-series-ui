@@ -2,7 +2,12 @@
   width: min(440px, 100vw);
   height: 100dvh;
   margin: 0 0 0 auto;
-  overflow-y: auto;
+  overflow: hidden;
+}
+
+.favoritas[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 .favoritas__titulo {
@@ -14,6 +19,10 @@
 .favoritas ul {
   margin: 0;
   padding: 8px 24px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--slime) transparent;
   list-style: none;
 }
 

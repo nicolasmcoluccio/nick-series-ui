@@ -29,6 +29,13 @@ export const GENEROS = [
   { valor: "Family", etiqueta: "Familia" },
   { valor: "Fantasy", etiqueta: "Fantasía" },
   { valor: "History", etiqueta: "Historia" },
+  { valor: "Medical", etiqueta: "Medicina" },
+  { valor: "Legal", etiqueta: "Legal" },
+  { valor: "Espionage", etiqueta: "Espionaje" },
+  { valor: "War", etiqueta: "Guerra" },
+  { valor: "Western", etiqueta: "Western" },
+  { valor: "Music", etiqueta: "Música" },
+  { valor: "Sports", etiqueta: "Deportes" },
 ];
 
 export const ESTADOS = [
