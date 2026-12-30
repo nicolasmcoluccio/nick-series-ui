@@ -4,6 +4,7 @@ Aplicación web para buscar series, filtrarlas y guardar las favoritas. Los dato
 
 ## Funciones
 
+- Series conocidas para explorar apenas se entra.
 - Búsqueda en vivo por nombre.
 - Filtros combinables por género, estado, año de estreno y año de finalización.
 - Orden por nombre o rating.
