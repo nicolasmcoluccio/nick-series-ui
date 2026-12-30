@@ -14,13 +14,6 @@ footer {
   justify-content: center;
 }
 
-.redes-footer{
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
-
 footer a {
   color: white;
   text-decoration: none;
@@ -37,12 +30,6 @@ footer a:hover {
 
 .powered-footer:hover{
   background-color: transparent !important;
-}
-
-.icon-red-social {
-  padding: 3px;
-  width: 30px;
-  height: 30px;
 }
 
 #logo-footer {

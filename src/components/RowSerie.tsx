@@ -1,3 +1,4 @@
+import DOMPurify from "dompurify";
 import type { Serie } from "../types";
 import "../componentsStyles/rowSerie.css";
 import imagenSerieSinImagen from "../media/imagenes/serie-sin-imagen.png";
@@ -31,13 +32,13 @@ function RowSerie({ seriesFavoritas, agregarSerie, serie }: RowSerieProps) {
     <>
       <Row className="serie-row">
         <Col className="imagen-serie-col" md={2}>
-          {serie.image ? <Image src={serie.image.medium}></Image> : <Image src={imagenSerieSinImagen}></Image>}
+          {serie.image ? <Image src={serie.image.medium} alt={`Póster de ${serie.name}`} /> : <Image src={imagenSerieSinImagen} alt="Sin imagen" />}
         </Col>
         <Col className="datos-serie-col" md={8}>
           <Row className="titulo-serie-row">
             <h4>{serie.name}</h4>
           </Row>
-          <Row dangerouslySetInnerHTML={{ __html: serie.summary ?? "" }}></Row>
+          <Row dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(serie.summary ?? "") }}></Row>
           <Row>
             <Col className="datos-extra-col">
               {serie.status && <div className="dato-extra">Estado: {serie.status}</div>}
