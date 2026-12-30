@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Route, Routes, useLocation, useNavigationType } from "react-router";
-import { traerSeriesDestacadas } from "./api/tvmaze";
+import { traerSeriesDestacadas } from "./api/series";
 import type { Serie } from "./types";
 import { useBusquedaSeries } from "./hooks/useBusquedaSeries";
 import { useBusquedaUrl } from "./hooks/useBusquedaUrl";

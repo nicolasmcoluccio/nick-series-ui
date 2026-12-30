@@ -5,9 +5,9 @@ import { SeguimientoProvider } from "../contexto/Seguimiento";
 import type { Serie } from "../types";
 import FichaSerie from "./FichaSerie";
 
-const LOST: Serie = { id: 1, name: "Lost", genres: ["Drama", "Mystery"], status: "Ended", premiered: null, ended: null, rating: { average: null }, network: null, webChannel: null, image: null, summary: '<p>Una <b>gran</b> serie<img src="x" onerror="alert(1)"></p><script>alert(1)</script>' };
+const LOST: Serie = { id: 1, name: "Lost", genres: ["Drama", "Misterio"], status: "finalizada", premiered: null, ended: null, rating: { average: null }, canal: "ABC", image: null, summary: "Una <b>gran</b> serie", idiomaResumen: "en" };
 
-test("traduce los datos y muestra el resumen con formato pero sin código ejecutable", () => {
+test("muestra los datos y el resumen como texto, con su idioma", () => {
   render(
     <MemoryRouter>
       <SeguimientoProvider>
@@ -15,9 +15,8 @@ test("traduce los datos y muestra el resumen con formato pero sin código ejecut
       </SeguimientoProvider>
     </MemoryRouter>
   );
-  const ficha = screen.getByRole("dialog", { name: "Lost" });
+  expect(screen.getByRole("dialog", { name: "Lost" })).toBeInTheDocument();
   expect(screen.getByText("Drama, Misterio")).toBeInTheDocument();
   expect(screen.getByText("Finalizada")).toBeInTheDocument();
-  expect(screen.getByText("gran").tagName).toBe("B");
-  expect(ficha.querySelector("script, [onerror]")).toBeNull();
+  expect(screen.getByText("Una <b>gran</b> serie").parentElement).toHaveAttribute("lang", "en");
 });

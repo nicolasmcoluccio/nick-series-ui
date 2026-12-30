@@ -4,7 +4,7 @@ const CLAVE_SESION = "sesion";
 const CLAVE_NOMBRE = "nombre";
 
 /** Cada sesión guarda sus series aparte, así la demo no se mezcla con las propias. */
-export const CLAVE_SEGUIMIENTO: Record<Sesion, string> = { personal: "seguimiento", demo: "seguimiento-demo" };
+export const CLAVE_SEGUIMIENTO: Record<Sesion, string> = { personal: "series", demo: "series-demo" };
 
 export function leerSesion(): Sesion | null {
   const guardada = localStorage.getItem(CLAVE_SESION);

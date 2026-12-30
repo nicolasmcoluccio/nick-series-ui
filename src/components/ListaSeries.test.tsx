@@ -7,7 +7,7 @@ import type { Serie } from "../types";
 import { FILTROS_VACIOS } from "../utils/filtros";
 import ListaSeries, { SERIES_POR_TANDA } from "./ListaSeries";
 
-const crear = (id: number, datos: Partial<Serie> = {}): Serie => ({ id, name: `Serie ${id}`, premiered: "2001-01-01", genres: [], status: "Ended", ended: null, rating: { average: null }, network: null, webChannel: null, image: null, summary: null, ...datos });
+const crear = (id: number, datos: Partial<Serie> = {}): Serie => ({ id, name: `Serie ${id}`, premiered: "2001-01-01", genres: [], status: "finalizada", ended: null, rating: { average: null }, canal: null, image: null, summary: null, idiomaResumen: "es", ...datos });
 const SERIES = Array.from({ length: SERIES_POR_TANDA + 1 }, (_, i) => crear(i + 1, i === 0 ? { premiered: "1999-01-01" } : {}));
 
 type Props = Parameters<typeof ListaSeries>[0];

@@ -1,5 +1,5 @@
 import type { SerieSeguida } from "../almacen/seguimiento";
-import { traerEpisodios } from "../api/tvmaze";
+import { traerEpisodios } from "../api/series";
 import { usePeticion } from "../hooks/usePeticion";
 import Progreso from "./Progreso";
 

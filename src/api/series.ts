@@ -1,0 +1,34 @@
+import type { DetalleSerie, Episodio, Serie, SerieConvertida } from "../types";
+
+export class ErrorApi extends Error {
+  constructor(readonly codigo: number) {
+    super(`La API respondió ${codigo}`);
+  }
+}
+
+async function pedir<T>(ruta: string, signal?: AbortSignal): Promise<T> {
+  const respuesta = await fetch(`/api${ruta}`, { signal });
+  if (!respuesta.ok) throw new ErrorApi(respuesta.status);
+  return respuesta.json();
+}
+
+export const buscarSeries = (busqueda: string, signal?: AbortSignal) => pedir<Serie[]>(`/buscar?q=${encodeURIComponent(busqueda)}`, signal);
+
+export const traerSeriesDestacadas = (signal?: AbortSignal) => pedir<Serie[]>("/destacadas", signal);
+
+export const traerDetalleSerie = (id: number, signal?: AbortSignal) => pedir<DetalleSerie>(`/series/${id}`, signal);
+
+export const convertirSerie = (idTvmaze: number) => pedir<SerieConvertida>(`/tvmaze/${idTvmaze}`);
+
+const episodiosPorSerie = new Map<number, Promise<Episodio[]>>();
+
+/** Guarda la respuesta mientras la página está abierta, porque se usa en varios lugares. */
+export function traerEpisodios(id: number): Promise<Episodio[]> {
+  let episodios = episodiosPorSerie.get(id);
+  if (!episodios) {
+    episodios = traerDetalleSerie(id).then((detalle) => detalle.episodios);
+    episodios.catch(() => episodiosPorSerie.delete(id));
+    episodiosPorSerie.set(id, episodios);
+  }
+  return episodios;
+}

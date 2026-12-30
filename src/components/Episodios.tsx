@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useSeguimiento } from "../contexto/Seguimiento";
 import type { Episodio, Serie } from "../types";
-import { formatearMomento } from "../utils/fechas";
+import { formatearDia } from "../utils/fechas";
 import { calcularProgreso, yaSeEmitio } from "../utils/progreso";
 import Progreso from "./Progreso";
 
@@ -42,17 +42,15 @@ function Episodios({ serie, episodios }: { serie: Serie; episodios: Episodio[] }
           </div>
           <ol className="episodios">
             {visibles.map((episodio) => {
-              const { id, number, name, airstamp, runtime } = episodio;
+              const { id, number, name, emision, runtime } = episodio;
               return (
                 <li key={id}>
                   <label>
                     <input type="checkbox" checked={vistos.includes(id)} disabled={!yaSeEmitio(episodio)} onChange={(e) => marcarEpisodios(serie, episodios, [id], e.target.checked)} />
-                    <span className="episodios__numero">{number ?? "–"}</span>
-                    <span className="episodios__nombre" lang="en">
-                      {name}
-                    </span>
+                    <span className="episodios__numero">{number}</span>
+                    <span className="episodios__nombre">{name}</span>
                     <span className="episodios__datos">
-                      {airstamp ? formatearMomento(airstamp) : "Sin fecha"}
+                      {emision ? formatearDia(emision) : "Sin fecha"}
                       {runtime && ` · ${runtime} min`}
                     </span>
                   </label>
