@@ -1,9 +1,21 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
+import { MemoryRouter } from "react-router";
 import App from "./App";
 
 const show = (id: number, name: string, weight: number, average: number) => ({ id, name, weight, genres: [], status: "Ended", premiered: null, ended: null, rating: { average }, network: null, webChannel: null, image: null, summary: null });
+
+const DETALLE = {
+  ...show(2, "Popular", 100, 7),
+  _embedded: {
+    episodes: [
+      { id: 21, name: "Piloto", season: 1, number: 1, airstamp: "2001-01-01T12:00:00Z", runtime: 40 },
+      { id: 22, name: "Regreso", season: 2, number: 1, airstamp: null, runtime: null },
+    ],
+    cast: [{ person: { id: 5, name: "Ana Actriz", image: null }, character: { id: 6, name: "Personaje" } }],
+  },
+};
 
 beforeEach(() => {
   localStorage.clear();
@@ -11,15 +23,21 @@ beforeEach(() => {
     "fetch",
     vi.fn(async (url: string) => ({
       ok: true,
-      json: async () => (url.includes("/search/") ? [{ score: 1, show: show(9, "Lost", 90, 8) }] : [show(1, "Poco vista", 10, 9), show(2, "Popular", 100, 7), show(3, "Popular y mejor", 100, 9)]),
+      json: async () => (url.includes("/shows/2?") ? DETALLE : url.includes("/search/") ? [{ score: 1, show: show(9, "Lost", 90, 8) }] : [show(1, "Poco vista", 10, 9), show(2, "Popular", 100, 7), show(3, "Popular y mejor", 100, 9)]),
     }))
   );
 });
 
+const abrir = (direccion = "/") =>
+  render(
+    <MemoryRouter initialEntries={[direccion]}>
+      <App />
+    </MemoryRouter>
+  );
 const nombres = () => screen.getAllByRole("listitem").map((tarjeta) => tarjeta.querySelector(".tarjeta__nombre")?.textContent);
 
 test("arranca con las destacadas por popularidad y las reemplaza al buscar", async () => {
-  render(<App />);
+  abrir();
   expect(screen.getByRole("heading", { name: /qué vemos hoy/i })).toBeInTheDocument();
   await screen.findByRole("button", { name: "Popular" });
   expect(nombres()).toEqual(["Popular y mejor", "Popular", "Poco vista"]);
@@ -35,7 +53,7 @@ test("arranca con las destacadas por popularidad y las reemplaza al buscar", asy
 });
 
 test("sorprendeme abre la ficha de una serie", async () => {
-  render(<App />);
+  abrir();
   const boton = screen.getByRole("button", { name: "Sorprendeme" });
   expect(boton).toBeDisabled();
   await screen.findByRole("button", { name: "Popular" });
@@ -44,7 +62,7 @@ test("sorprendeme abre la ficha de una serie", async () => {
 });
 
 test("guarda y quita favoritas", async () => {
-  render(<App />);
+  abrir();
   const guardar = await screen.findByRole("button", { name: "Guardar Popular en Mis series" });
   await userEvent.click(guardar);
   expect(guardar).toHaveAttribute("aria-pressed", "true");
@@ -52,4 +70,30 @@ test("guarda y quita favoritas", async () => {
 
   await userEvent.click(guardar);
   expect(localStorage.getItem("seriesFavoritas")).toBe("[]");
+});
+
+test("abre una búsqueda desde la dirección", async () => {
+  abrir("/?q=lost");
+  await screen.findByRole("button", { name: "Lost" });
+  expect(screen.getByRole("searchbox", { name: "Buscar series" })).toHaveValue("lost");
+});
+
+test("de la ficha se llega a la página de la serie, con episodios y elenco", async () => {
+  abrir();
+  await userEvent.click(await screen.findByRole("button", { name: "Popular" }));
+  await userEvent.click(screen.getByRole("link", { name: "Ver episodios y elenco" }));
+
+  expect(await screen.findByRole("heading", { level: 1, name: "Popular" })).toBeInTheDocument();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(screen.getByText("Piloto")).toBeInTheDocument();
+  expect(screen.getByText("Ana Actriz")).toBeInTheDocument();
+
+  await userEvent.selectOptions(screen.getByRole("combobox", { name: "Temporada" }), "2");
+  expect(screen.getByText("Regreso")).toBeInTheDocument();
+  expect(screen.queryByText("Piloto")).not.toBeInTheDocument();
+});
+
+test.each(["/serie/abc", "/cualquier-cosa"])("muestra el aviso de página inexistente en %s", async (direccion) => {
+  abrir(direccion);
+  expect(await screen.findByText("La página que buscás no existe o cambió de lugar.")).toBeInTheDocument();
 });

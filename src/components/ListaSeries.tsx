@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
 import "../componentsStyles/listaSeries.css";
 import type { EstadoBusqueda } from "../hooks/useBusquedaSeries";
 import type { Serie } from "../types";
 import { aplicarFiltros, ESTADOS, FILTROS_VACIOS, GENEROS, type Filtros, type Orden } from "../utils/filtros";
+import Aviso from "./Aviso";
 import TarjetaSerie from "./TarjetaSerie";
 
 export const SERIES_POR_TANDA = 24;
@@ -12,13 +13,14 @@ interface ListaSeriesProps {
   series: Serie[];
   estado: EstadoBusqueda;
   onReintentar: () => void;
+  filtros: Filtros;
+  setFiltros: Dispatch<SetStateAction<Filtros>>;
   esFavorita: (serie: Serie) => boolean;
   onAlternarFavorita: (serie: Serie) => void;
   onVerFicha: (serie: Serie) => void;
 }
 
-function ListaSeries({ titulo, series, estado, onReintentar, esFavorita, onAlternarFavorita, onVerFicha }: ListaSeriesProps) {
-  const [filtros, setFiltros] = useState<Filtros>(FILTROS_VACIOS);
+function ListaSeries({ titulo, series, estado, onReintentar, filtros, setFiltros, esFavorita, onAlternarFavorita, onVerFicha }: ListaSeriesProps) {
   const [cantidad, setCantidad] = useState(SERIES_POR_TANDA);
 
   const seriesFiltradas = useMemo(() => aplicarFiltros(series, filtros), [series, filtros]);
@@ -69,28 +71,21 @@ function ListaSeries({ titulo, series, estado, onReintentar, esFavorita, onAlter
       <div role="status">
         {estado === "cargando" && <span className="solo-lectores">Cargando series</span>}
         {estado === "error" && (
-          <div className="aviso">
-            <h3>Se nos cortó la señal</h3>
-            <p>No pudimos traer las series. Revisá tu conexión y probá otra vez.</p>
+          <Aviso titulo="Se nos cortó la señal" texto="No pudimos traer las series. Revisá tu conexión y probá otra vez.">
             <button type="button" className="boton boton--tinta" onClick={onReintentar}>
               Reintentar
             </button>
-          </div>
+          </Aviso>
         )}
         {estado === "lista" && series.length === 0 && (
-          <div className="aviso">
-            <h3>Acá no hay más que slime</h3>
-            <p>No encontramos series con ese nombre. Probá con el título original o con menos palabras.</p>
-          </div>
+          <Aviso titulo="Acá no hay más que slime" texto="No encontramos series con ese nombre. Probá con el título original o con menos palabras." />
         )}
         {estado === "lista" && series.length > 0 && seriesFiltradas.length === 0 && (
-          <div className="aviso">
-            <h3>Acá no hay más que slime</h3>
-            <p>Ninguna serie cumple con esos filtros.</p>
+          <Aviso titulo="Acá no hay más que slime" texto="Ninguna serie cumple con esos filtros.">
             <button type="button" className="boton boton--tinta" onClick={quitarFiltros}>
               Ver todas
             </button>
-          </div>
+          </Aviso>
         )}
       </div>
 

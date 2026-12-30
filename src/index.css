@@ -116,6 +116,15 @@ select {
   background: var(--naranja-claro);
 }
 
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
 .boton:disabled {
   opacity: 0.6;
   cursor: default;

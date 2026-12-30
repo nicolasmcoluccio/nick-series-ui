@@ -1,11 +1,17 @@
-import type { ResultadoBusqueda, Serie, SerieApi } from "../types";
+import type { DetalleSerie, Episodio, Integrante, ResultadoBusqueda, Serie, SerieApi } from "../types";
 
 const URL_BASE = "https://api.tvmaze.com";
+
+export class ErrorApi extends Error {
+  constructor(readonly codigo: number) {
+    super(`TVMaze respondió ${codigo}`);
+  }
+}
 
 async function pedir<T>(ruta: string, signal?: AbortSignal): Promise<T> {
   const respuesta = await fetch(`${URL_BASE}${ruta}`, { signal });
   if (!respuesta.ok) {
-    throw new Error(`TVMaze respondió ${respuesta.status}`);
+    throw new ErrorApi(respuesta.status);
   }
   return respuesta.json();
 }
@@ -37,4 +43,11 @@ export async function buscarSeries(busqueda: string, signal?: AbortSignal): Prom
 export async function traerSeriesDestacadas(signal?: AbortSignal): Promise<Serie[]> {
   const catalogo = await pedir<SerieApi[]>("/shows?page=0", signal);
   return catalogo.sort((a, b) => b.weight - a.weight || (b.rating.average ?? 0) - (a.rating.average ?? 0)).map(aSerie);
+}
+
+const aEpisodio = ({ id, name, season, number, airstamp, runtime }: Episodio): Episodio => ({ id, name, season, number, airstamp: airstamp || null, runtime });
+
+export async function traerDetalleSerie(id: number, signal?: AbortSignal): Promise<DetalleSerie> {
+  const show = await pedir<SerieApi & { _embedded: { episodes: Episodio[]; cast: Integrante[] } }>(`/shows/${id}?embed[]=episodes&embed[]=cast`, signal);
+  return { serie: aSerie(show), episodios: show._embedded.episodes.map(aEpisodio), elenco: show._embedded.cast };
 }

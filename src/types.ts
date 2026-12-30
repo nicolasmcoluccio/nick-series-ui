@@ -27,3 +27,24 @@ export interface ResultadoBusqueda {
   score: number;
   show: SerieApi;
 }
+
+export interface Episodio {
+  id: number;
+  name: string;
+  season: number;
+  number: number | null;
+  /** Fecha y hora de emisión en ISO 8601. Falta si todavía no se anunció. */
+  airstamp: string | null;
+  runtime: number | null;
+}
+
+export interface Integrante {
+  person: { id: number; name: string; image: { medium: string } | null };
+  character: { id: number; name: string };
+}
+
+export interface DetalleSerie {
+  serie: Serie;
+  episodios: Episodio[];
+  elenco: Integrante[];
+}
