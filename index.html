@@ -4,9 +4,20 @@
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#171c21" />
+    <meta name="theme-color" content="#7fbf1f" />
     <meta name="description" content="Buscá series, filtralas y guardá tus favoritas." />
     <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Se aplica antes de dibujar la página para que no haya un destello blanco de noche.
+      (function () {
+        var guardado = null;
+        try {
+          guardado = localStorage.getItem("tema");
+        } catch (e) {}
+        var noche = guardado ? guardado === "noche" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.tema = noche ? "noche" : "dia";
+      })();
+    </script>
     <title>Nick Series</title>
   </head>
   <body>
