@@ -1,6 +1,7 @@
 import "../componentsStyles/sectionListaSeries.css";
 import { useState, useEffect } from "react";
 import type { Serie } from "../types";
+import type { EstadoBusqueda } from "../hooks/useBusquedaSeries";
 import RowSerie from "./RowSerie";
 import BotonEstado from "./BotonEstado";
 import BotonGenero from "./BotonGenero";
@@ -13,11 +14,11 @@ interface ListaSeriesProps {
   seriesFavoritas: Serie[];
   agregarSerie: (series: Serie[]) => void;
   busquedaSerie: string;
-  realizarBusquedaEnApi: (busqueda: string) => Promise<void>;
+  estadoBusqueda: EstadoBusqueda;
   listaSeriesPreFiltros: Serie[];
 }
 
-function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSerie, busquedaSerie, realizarBusquedaEnApi, listaSeriesPreFiltros }: ListaSeriesProps) {
+function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSerie, busquedaSerie, estadoBusqueda, listaSeriesPreFiltros }: ListaSeriesProps) {
   const [tipoFiltro, editarTipoFiltro] = useState("");
   const [filtroFechaEstreno, editarFiltroFechaEstreno] = useState("");
   const [filtroFechaFinalizacion, editarFiltroFechaFinalizacion] = useState("");
@@ -25,7 +26,6 @@ function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSe
   const seriesPorPagina = 2;
 
   useEffect(() => {
-    realizarBusquedaEnApi(busquedaSerie);
     editarTipoFiltro("");
     setPaginaActual(1);
   }, [busquedaSerie]);
@@ -114,6 +114,12 @@ function ListaSeries({ listaSeries, editarListaSerie, seriesFavoritas, agregarSe
             <span>Estas buscando: {busquedaSerie}</span>
           </h3>
         )}
+
+        <p role="status">
+          {estadoBusqueda === "cargando" && "Buscando series..."}
+          {estadoBusqueda === "error" && "No pudimos buscar las series. Probá de nuevo en unos segundos."}
+          {estadoBusqueda === "lista" && listaSeries.length === 0 && "No encontramos series."}
+        </p>
 
         <Col>
           <Row className="filtros-row">
