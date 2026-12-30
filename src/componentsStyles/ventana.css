@@ -5,6 +5,7 @@
   border: 0;
   background: var(--papel);
   color: var(--tinta);
+  outline: 0;
 }
 
 .ventana::backdrop {

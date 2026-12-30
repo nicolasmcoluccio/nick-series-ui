@@ -40,7 +40,7 @@ function FichaSerie({ serie, esFavorita, onAlternarFavorita, onCerrar }: FichaSe
             ))}
           </dl>
           {serie.summary ? (
-            <div lang="en" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(serie.summary) }} />
+            <div className="ficha__resumen" lang="en" role="region" aria-label="Resumen" tabIndex={0} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(serie.summary) }} />
           ) : (
             <p>Esta serie todavía no tiene resumen.</p>
           )}
