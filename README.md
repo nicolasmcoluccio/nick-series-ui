@@ -11,6 +11,7 @@ Aplicación web para descubrir series y llevar la cuenta de lo que estás viendo
 - **Descubrir:** series conocidas para explorar apenas se entra, o «Sorprendeme», que elige una al azar.
 - **Buscar y filtrar:** búsqueda en vivo, filtros por género, estado y años, y orden por nombre o rating.
 - **Conocer cada serie:** ficha rápida y página propia con tráiler, episodios y elenco.
+- **Saber dónde verla:** plataformas disponibles según el país desde el que se entra, o el que se elija.
 - **Seguir series:** pendientes, viendo y vistas, con el progreso por episodio y el próximo que toca ver.
 - **Enterarse de los estrenos:** próximos episodios de las series que estás viendo.
 - **Modo noche:** según el sistema o a elección.
@@ -33,6 +34,7 @@ React 18, React Router, TypeScript, Vite, Vitest y Testing Library. Los estilos 
 - **API propia:** una función de Netlify consulta a TMDB, así el token nunca llega al navegador. También completa las traducciones que faltan y devuelve solo lo que la app usa.
 - **Datos del seguimiento:** se guardan en el navegador. Solo `src/almacen` sabe dónde, así que se puede pasar a un servidor sin tocar la interfaz.
 - **Ingreso:** es de muestra. Separa la demo de las series propias, pero no protege datos: por eso no pide contraseña.
+- **País:** lo informa Netlify a partir de la conexión, sin pedir la ubicación. La app no lo guarda, salvo que se elija uno a mano.
 - **Direcciones para compartir:** cada serie y cada búsqueda tienen la suya, y se puede ir atrás y adelante.
 - **Rapidez:** la búsqueda espera a que se termine de escribir, y Netlify guarda las respuestas para no repetir pedidos a TMDB.
 - **Accesibilidad:** ventanas nativas con `<dialog>`, controles con etiqueta y colores con contraste medido en los dos modos.
@@ -84,4 +86,4 @@ src/
 
 ---
 
-Este producto usa la API de TMDB, pero no está avalado ni certificado por TMDB.
+Este producto usa la API de TMDB, pero no está avalado ni certificado por TMDB. Los datos de plataformas son de [JustWatch](https://www.justwatch.com).

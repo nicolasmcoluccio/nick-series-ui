@@ -16,14 +16,18 @@ const responderJson = (datos: unknown, status = 200) =>
 
 /**
  * API de la app. Solo expone lo que la app necesita, y guarda el token de TMDB del lado del servidor.
+ * El país es el de la conexión, según Netlify. En desarrollo no está.
  * La usan la función de Netlify y el servidor de desarrollo.
  */
-export async function responder({ method, url }: { method: string; url: string }, token: string | undefined): Promise<Response> {
+export async function responder({ method, url }: { method: string; url: string }, token: string | undefined, pais?: string): Promise<Response> {
   try {
     if (method !== "GET") throw new ErrorServidor(405, "Método no permitido");
+    const { pathname, searchParams } = new URL(url);
+    // Cambia según quién pregunta, así que no se guarda ninguna copia.
+    if (pathname === "/api/pais") return Response.json({ pais: pais ?? null }, { headers: { "Cache-Control": "no-store" } });
+
     if (!token) throw new ErrorServidor(500, "Falta configurar TMDB_TOKEN");
 
-    const { pathname, searchParams } = new URL(url);
     const tmdb = crearCliente(token);
 
     if (pathname === "/api/destacadas") return responderJson(await tmdb.destacadas());
