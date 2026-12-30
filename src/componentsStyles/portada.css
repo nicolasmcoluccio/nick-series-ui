@@ -1,5 +1,7 @@
 .portada {
   position: relative;
+  /* Se superpone apenas con el encabezado para que no se vea una línea entre los dos. */
+  margin-top: -1px;
   background: var(--slime);
 }
 
