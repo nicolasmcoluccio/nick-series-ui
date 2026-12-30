@@ -1,14 +1,22 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { expect, test, vi } from "vitest";
 import type { Serie } from "../types";
+import { FILTROS_VACIOS } from "../utils/filtros";
 import ListaSeries, { SERIES_POR_TANDA } from "./ListaSeries";
 
 const crear = (id: number, datos: Partial<Serie> = {}): Serie => ({ id, name: `Serie ${id}`, premiered: "2001-01-01", genres: [], status: "Ended", ended: null, rating: { average: null }, network: null, webChannel: null, image: null, summary: null, ...datos });
 const SERIES = Array.from({ length: SERIES_POR_TANDA + 1 }, (_, i) => crear(i + 1, i === 0 ? { premiered: "1999-01-01" } : {}));
 
-const mostrar = (props: Partial<Parameters<typeof ListaSeries>[0]> = {}) =>
-  render(<ListaSeries titulo="Series" series={SERIES} estado="lista" onReintentar={() => {}} esFavorita={() => false} onAlternarFavorita={() => {}} onVerFicha={() => {}} {...props} />);
+type Props = Parameters<typeof ListaSeries>[0];
+
+function Lista(props: Partial<Props>) {
+  const [filtros, setFiltros] = useState(FILTROS_VACIOS);
+  return <ListaSeries titulo="Series" series={SERIES} estado="lista" onReintentar={() => {}} esFavorita={() => false} onAlternarFavorita={() => {}} onVerFicha={() => {}} filtros={filtros} setFiltros={setFiltros} {...props} />;
+}
+
+const mostrar = (props: Partial<Props> = {}) => render(<Lista {...props} />);
 const tarjetas = () => screen.queryAllByRole("listitem");
 
 test("muestra más series a pedido", async () => {

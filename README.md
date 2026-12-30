@@ -9,13 +9,13 @@ Aplicación web para buscar series, filtrarlas y guardar las favoritas. Los dato
 - Búsqueda en vivo por nombre.
 - Filtros combinables por género, estado, año de estreno y año de finalización.
 - Orden por nombre o rating.
-- Ficha con el resumen y los datos de cada serie.
+- Ficha rápida de cada serie y página propia con episodios y elenco.
 - Modo noche, según el sistema o a elección.
 - Lista de favoritas guardada en el navegador.
 
 ## Tecnologías
 
-React 18, TypeScript, Vite, Vitest y Testing Library.
+React 18, React Router, TypeScript, Vite, Vitest y Testing Library.
 
 ## Cómo correrlo
 
@@ -43,7 +43,8 @@ src/
   api/                Llamadas a TVMaze
   components/         Componentes de la interfaz
   componentsStyles/   Estilos por componente
-  hooks/              Búsqueda con espera y cancelación
-  utils/              Filtros y orden
+  hooks/              Búsqueda, pedidos a la API y tema
+  pages/              Páginas de la app
+  utils/              Filtros, fechas y azar
   types.ts            Tipos compartidos
 ```
