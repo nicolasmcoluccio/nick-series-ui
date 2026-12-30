@@ -13,7 +13,7 @@
   pointer-events: none;
 }
 
-.portada + * {
+.portada + .lista {
   padding-top: 170px;
 }
 
@@ -57,7 +57,7 @@
     background-size: auto 90px;
   }
 
-  .portada + * {
+  .portada + .lista {
     padding-top: 110px;
   }
 }
