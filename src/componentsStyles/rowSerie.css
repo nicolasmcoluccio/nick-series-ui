@@ -85,11 +85,8 @@
   }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 991px) {
   .filtros-col {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
     padding-bottom: 8px;
   }
 }
