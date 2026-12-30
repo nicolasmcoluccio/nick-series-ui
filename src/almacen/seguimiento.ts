@@ -1,0 +1,42 @@
+import type { Serie } from "../types";
+
+export type EstadoSeguimiento = "pendiente" | "viendo" | "vista";
+
+export interface SerieSeguida {
+  serie: Serie;
+  estado: EstadoSeguimiento;
+}
+
+export const ESTADOS_SEGUIMIENTO: { valor: EstadoSeguimiento; etiqueta: string; plural: string }[] = [
+  { valor: "viendo", etiqueta: "Viendo", plural: "Viendo" },
+  { valor: "pendiente", etiqueta: "Pendiente", plural: "Pendientes" },
+  { valor: "vista", etiqueta: "Vista", plural: "Vistas" },
+];
+
+const CLAVE = "seguimiento";
+const CLAVE_FAVORITAS = "seriesFavoritas";
+
+function leerLista<T>(clave: string): T[] | null {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(clave) ?? "null");
+    return Array.isArray(guardado) ? guardado : null;
+  } catch {
+    return null;
+  }
+}
+
+/*
+ * Único lugar que sabe dónde se guarda el seguimiento. Para sincronizarlo con
+ * un servidor alcanza con reemplazar estas dos funciones.
+ */
+export function leerSeguidas(): SerieSeguida[] {
+  const seguidas = leerLista<SerieSeguida>(CLAVE);
+  if (seguidas) return seguidas;
+
+  // Antes había una lista única de favoritas: se conservan como pendientes.
+  return (leerLista<Serie>(CLAVE_FAVORITAS) ?? []).map((serie) => ({ serie, estado: "pendiente" }));
+}
+
+export function guardarSeguidas(seguidas: SerieSeguida[]) {
+  localStorage.setItem(CLAVE, JSON.stringify(seguidas));
+}

@@ -6,18 +6,13 @@ import DatosSerie from "../components/DatosSerie";
 import Elenco from "../components/Elenco";
 import Episodios from "../components/Episodios";
 import Resumen from "../components/Resumen";
+import SelectorEstado from "../components/SelectorEstado";
 import { usePeticion } from "../hooks/usePeticion";
 import { useTitulo } from "../hooks/useTitulo";
 import imagenSerieSinImagen from "../media/imagenes/serie-sin-imagen.png";
-import type { Serie } from "../types";
 import NoEncontrada from "./NoEncontrada";
 
-interface PaginaSerieProps {
-  esFavorita: (serie: Serie) => boolean;
-  onAlternarFavorita: (serie: Serie) => void;
-}
-
-function PaginaSerie({ esFavorita, onAlternarFavorita }: PaginaSerieProps) {
+function PaginaSerie() {
   const { id = "" } = useParams();
   const idValido = /^\d+$/.test(id);
   const { datos, estado, reintentar } = usePeticion(id, (signal) => (idValido ? traerDetalleSerie(Number(id), signal) : Promise.reject(new Error("Id inválido"))));
@@ -52,7 +47,6 @@ function PaginaSerie({ esFavorita, onAlternarFavorita }: PaginaSerieProps) {
   }
 
   const { serie, episodios, elenco } = datos;
-  const favorita = esFavorita(serie);
 
   return (
     <main>
@@ -65,9 +59,7 @@ function PaginaSerie({ esFavorita, onAlternarFavorita }: PaginaSerieProps) {
             </Link>
             <h1>{serie.name}</h1>
             <DatosSerie serie={serie} />
-            <button type="button" className={`boton ${favorita ? "boton--tinta" : ""}`} onClick={() => onAlternarFavorita(serie)}>
-              {favorita ? "Quitar de Mis series" : "Agregar a Mis series"}
-            </button>
+            <SelectorEstado serie={serie} />
           </div>
         </div>
       </section>

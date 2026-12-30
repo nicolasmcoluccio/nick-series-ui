@@ -4,16 +4,15 @@ import imagenSerieSinImagen from "../media/imagenes/serie-sin-imagen.png";
 import type { Serie } from "../types";
 import DatosSerie from "./DatosSerie";
 import Resumen from "./Resumen";
+import SelectorEstado from "./SelectorEstado";
 import Ventana from "./Ventana";
 
 interface FichaSerieProps {
   serie: Serie;
-  esFavorita: boolean;
-  onAlternarFavorita: (serie: Serie) => void;
   onCerrar: () => void;
 }
 
-function FichaSerie({ serie, esFavorita, onAlternarFavorita, onCerrar }: FichaSerieProps) {
+function FichaSerie({ serie, onCerrar }: FichaSerieProps) {
   return (
     <Ventana titulo={serie.name} className="ficha" onCerrar={onCerrar}>
       <div className="ficha__cuerpo">
@@ -23,9 +22,7 @@ function FichaSerie({ serie, esFavorita, onAlternarFavorita, onCerrar }: FichaSe
           <DatosSerie serie={serie} />
           <Resumen className="ficha__resumen" html={serie.summary} desplazable />
           <div className="ficha__acciones">
-            <button type="button" className={`boton ${esFavorita ? "boton--tinta" : ""}`} onClick={() => onAlternarFavorita(serie)}>
-              {esFavorita ? "Quitar de Mis series" : "Agregar a Mis series"}
-            </button>
+            <SelectorEstado serie={serie} />
             <Link className="enlace" to={`/serie/${serie.id}`} onClick={onCerrar}>
               Ver episodios y elenco
             </Link>

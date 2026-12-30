@@ -108,6 +108,7 @@ select {
   background: var(--naranja);
   color: var(--tinta);
   font-weight: 650;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s;
 }

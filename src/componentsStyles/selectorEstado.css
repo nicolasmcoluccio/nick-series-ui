@@ -1,0 +1,43 @@
+.selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.selector__estados {
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--oscuro);
+}
+
+.selector__estados button {
+  min-height: 40px;
+  padding: 4px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--claro);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.selector__estados button:hover {
+  background: var(--oscuro-claro);
+}
+
+.selector__estados button[aria-pressed="true"] {
+  background: var(--naranja);
+  color: var(--tinta);
+}
+
+.selector__quitar {
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}

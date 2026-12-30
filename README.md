@@ -11,7 +11,7 @@ Aplicación web para buscar series, filtrarlas y guardar las favoritas. Los dato
 - Orden por nombre o rating.
 - Ficha rápida de cada serie y página propia con episodios y elenco.
 - Modo noche, según el sistema o a elección.
-- Lista de favoritas guardada en el navegador.
+- «Mis series»: pendientes, viendo y vistas, guardadas en el navegador.
 
 ## Tecnologías
 
@@ -41,8 +41,10 @@ La app queda en http://localhost:3000.
 ```
 src/
   api/                Llamadas a TVMaze
+  almacen/            Guardado del seguimiento
   components/         Componentes de la interfaz
   componentsStyles/   Estilos por componente
+  contexto/           Estado compartido del seguimiento
   hooks/              Búsqueda, pedidos a la API y tema
   pages/              Páginas de la app
   utils/              Filtros, fechas y azar
