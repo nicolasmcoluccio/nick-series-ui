@@ -219,7 +219,7 @@ test("avisa qué series no se pudieron convertir", async () => {
 
 test("el tráiler se carga recién al abrirlo", async () => {
   abrir("/serie/2");
-  const boton = await screen.findByRole("button", { name: "Ver tráiler" });
+  const boton = await screen.findByRole("link", { name: "Ver tráiler" });
   expect(screen.queryByTitle("Tráiler oficial")).not.toBeInTheDocument();
   await userEvent.click(boton);
   expect(screen.getByTitle("Tráiler oficial")).toHaveAttribute("src", expect.stringContaining("youtube-nocookie.com/embed/abc123"));
@@ -288,4 +288,13 @@ test("el póster se abre completo sin cerrar la ficha", async () => {
   fireEvent(poster, new Event("cancel", { bubbles: true }));
   expect(screen.queryByRole("dialog", { name: "Póster de Popular" })).not.toBeInTheDocument();
   expect(screen.getByRole("dialog", { name: "Popular" })).toBeInTheDocument();
+});
+
+test("en celular el tráiler va directo a YouTube", async () => {
+  vi.stubGlobal("matchMedia", (consulta: string) => ({ matches: consulta.includes("max-width"), addEventListener() {}, removeEventListener() {} }));
+  abrir("/serie/2");
+  const link = await screen.findByRole("link", { name: "Ver tráiler" });
+  expect(link).toHaveAttribute("href", "https://www.youtube.com/watch?v=abc123");
+  await userEvent.click(link);
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });
