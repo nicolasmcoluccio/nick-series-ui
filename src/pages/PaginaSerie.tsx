@@ -6,12 +6,12 @@ import DatosSerie from "../components/DatosSerie";
 import Elenco from "../components/Elenco";
 import Episodios from "../components/Episodios";
 import Plataformas from "../components/Plataformas";
+import Poster from "../components/Poster";
 import Resumen from "../components/Resumen";
 import SelectorEstado from "../components/SelectorEstado";
 import Trailer from "../components/Trailer";
 import { usePeticion } from "../hooks/usePeticion";
 import { useTitulo } from "../hooks/useTitulo";
-import sinPoster from "../media/imagenes/sin-poster.svg";
 import NoEncontrada from "./NoEncontrada";
 
 function PaginaSerie() {
@@ -55,7 +55,7 @@ function PaginaSerie() {
     <main>
       <section className="serie__banda">
         <div className="contenido">
-          <img className="serie__poster" src={serie.image?.original ?? sinPoster} alt={serie.image ? `Póster de ${serie.name}` : "Póster no disponible"} />
+          <Poster serie={serie} className="serie__poster" />
           <div>
             <Link className="enlace" to="/">
               Volver al inicio

@@ -26,7 +26,6 @@
   aspect-ratio: 210 / 295;
   border: 5px solid var(--claro);
   border-radius: 16px;
-  object-fit: cover;
 }
 
 .serie__banda h1 {

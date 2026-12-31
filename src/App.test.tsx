@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import { MemoryRouter } from "react-router";
@@ -275,4 +275,17 @@ test("marca toda la serie después de confirmar, sin contar lo que no se estren�
   await userEvent.click(screen.getByRole("button", { name: "Desmarcar toda la serie" }));
   await userEvent.click(screen.getByRole("button", { name: "Desmarcar todo" }));
   expect(vistos()).toEqual([]);
+});
+
+test("el póster se abre completo sin cerrar la ficha", async () => {
+  const api = vi.mocked(fetch).getMockImplementation()!;
+  const serie = show(2, "Popular", { image: { medium: "chica.jpg", original: "grande.jpg" } });
+  vi.mocked(fetch).mockImplementation(async (url, opciones) => (url === "/api/destacadas" ? Response.json([serie]) : api(url, opciones)));
+  abrir();
+  await userEvent.click(await screen.findByRole("button", { name: "Popular" }));
+  await userEvent.click(screen.getByRole("button", { name: "Ver completo el póster de Popular" }));
+  const poster = screen.getByRole("dialog", { name: "Póster de Popular" });
+  fireEvent(poster, new Event("cancel", { bubbles: true }));
+  expect(screen.queryByRole("dialog", { name: "Póster de Popular" })).not.toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Popular" })).toBeInTheDocument();
 });
