@@ -11,14 +11,11 @@
   min-height: min(500px, 100dvh - 24px);
 }
 
-.ficha__cuerpo > img {
-  display: block;
+.ficha .ficha__poster {
   width: 100%;
   /* El alto lo define el texto; el póster lo acompaña. */
   height: 0;
   min-height: 100%;
-  background: var(--linea) center / cover;
-  object-fit: cover;
 }
 
 /* Solo se desplaza el resumen: título, datos y botón quedan siempre a la vista. */
@@ -74,17 +71,23 @@
     max-height: calc(100dvh - 24px);
   }
 
-  .ficha__cuerpo > img {
+  .ficha .ficha__poster {
     /* Si el resumen necesita lugar, se achica primero el póster. */
     flex: 0 1000 180px;
     min-height: 100px;
     background-position: center 20%;
-    object-position: center 20%;
   }
 
   /* Más alto y más abajo, para que entre el televisor completo. */
-  .ficha__cuerpo > .ficha__sin-poster {
+  .ficha .ficha__poster.poster--vacio {
     flex-basis: 240px;
+  }
+
+  .ficha__poster img {
+    object-position: center 20%;
+  }
+
+  .ficha__poster.poster--vacio img {
     object-position: center 76%;
   }
 
