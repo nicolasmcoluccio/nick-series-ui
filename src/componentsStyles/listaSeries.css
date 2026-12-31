@@ -15,6 +15,33 @@
   margin-block: 20px 28px;
 }
 
+/* Con menos lugar, los cinco filtros completan las filas sin dejar huecos. */
+@media (max-width: 900px) {
+  .filtros {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .filtros > * {
+    grid-column: span 2;
+  }
+
+  .filtros > :nth-child(4):nth-last-child(2),
+  .filtros > :nth-child(5):last-child {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .filtros > *,
+  .filtros > :nth-child(4):nth-last-child(2) {
+    grid-column: span 3;
+  }
+
+  .filtros > :nth-child(5):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 .filtros select,
 .filtros input {
   min-width: 0;
@@ -158,7 +185,8 @@
   inset: calc(100% - 4px) 0 auto;
   height: 92px;
   background: var(--slime);
-  mask: url("../media/imagenes/slime.svg") repeat-x center -2px / auto 96px;
+  /* Entra una cantidad exacta de veces, así ninguna gota queda cortada en los bordes. */
+  mask: url("../media/imagenes/slime.svg") round no-repeat left -2px / auto 96px;
 }
 
 .aviso h3 {

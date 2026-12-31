@@ -26,7 +26,6 @@
   aspect-ratio: 210 / 295;
   border: 5px solid var(--claro);
   border-radius: 16px;
-  object-fit: cover;
 }
 
 .serie__banda h1 {
@@ -62,6 +61,7 @@
 .serie__controles {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
 }
 
@@ -84,6 +84,14 @@
   border: 2px solid var(--borde);
   border-radius: 999px;
   background-color: var(--superficie);
+}
+
+.serie__toda {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .episodios {

@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import { MemoryRouter } from "react-router";
@@ -219,7 +219,7 @@ test("avisa qué series no se pudieron convertir", async () => {
 
 test("el tráiler se carga recién al abrirlo", async () => {
   abrir("/serie/2");
-  const boton = await screen.findByRole("button", { name: "Ver tráiler" });
+  const boton = await screen.findByRole("link", { name: "Ver tráiler" });
   expect(screen.queryByTitle("Tráiler oficial")).not.toBeInTheDocument();
   await userEvent.click(boton);
   expect(screen.getByTitle("Tráiler oficial")).toHaveAttribute("src", expect.stringContaining("youtube-nocookie.com/embed/abc123"));
@@ -253,4 +253,48 @@ test.each([
   vi.mocked(fetch).mockImplementation(async (url, opciones) => (url === "/api/pais" ? Response.json({ pais: null }) : api(url, opciones)));
   abrir("/serie/2");
   expect(await screen.findByRole("combobox", { name: "País" })).toHaveDisplayValue(pais);
+});
+
+test("marca toda la serie después de confirmar, sin contar lo que no se estrenó", async () => {
+  const api = vi.mocked(fetch).getMockImplementation()!;
+  const episodio = (id: number, season: number, emision: string) => ({ id, name: `Episodio ${id}`, season, number: 1, emision, runtime: 40 });
+  const episodios = [episodio(1, 1, "2001-01-01"), episodio(2, 2, "2002-01-01"), episodio(3, 3, "2999-01-01")];
+  vi.mocked(fetch).mockImplementation(async (url, opciones) => (url === "/api/series/2" ? Response.json({ ...DETALLE, episodios }) : api(url, opciones)));
+  const vistos = () => JSON.parse(localStorage.getItem("series")!)[0]?.vistos;
+  abrir("/serie/2");
+
+  await userEvent.click(await screen.findByRole("button", { name: "Marcar toda la serie como vista" }));
+  expect(screen.getByText(/te faltan 2 episodios.*no se estrenaron/)).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+  expect(vistos()).toBeUndefined();
+
+  await userEvent.click(screen.getByRole("button", { name: "Marcar toda la serie como vista" }));
+  await userEvent.click(screen.getByRole("button", { name: "Marcar todo" }));
+  expect(vistos()).toEqual([1, 2]);
+
+  await userEvent.click(screen.getByRole("button", { name: "Desmarcar toda la serie" }));
+  await userEvent.click(screen.getByRole("button", { name: "Desmarcar todo" }));
+  expect(vistos()).toEqual([]);
+});
+
+test("el póster se abre completo sin cerrar la ficha", async () => {
+  const api = vi.mocked(fetch).getMockImplementation()!;
+  const serie = show(2, "Popular", { image: { medium: "chica.jpg", original: "grande.jpg" } });
+  vi.mocked(fetch).mockImplementation(async (url, opciones) => (url === "/api/destacadas" ? Response.json([serie]) : api(url, opciones)));
+  abrir();
+  await userEvent.click(await screen.findByRole("button", { name: "Popular" }));
+  await userEvent.click(screen.getByRole("button", { name: "Ver completo el póster de Popular" }));
+  const poster = screen.getByRole("dialog", { name: "Póster de Popular" });
+  fireEvent(poster, new Event("cancel", { bubbles: true }));
+  expect(screen.queryByRole("dialog", { name: "Póster de Popular" })).not.toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Popular" })).toBeInTheDocument();
+});
+
+test("en celular el tráiler va directo a YouTube", async () => {
+  vi.stubGlobal("matchMedia", (consulta: string) => ({ matches: consulta.includes("max-width"), addEventListener() {}, removeEventListener() {} }));
+  abrir("/serie/2");
+  const link = await screen.findByRole("link", { name: "Ver tráiler" });
+  expect(link).toHaveAttribute("href", "https://www.youtube.com/watch?v=abc123");
+  await userEvent.click(link);
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });

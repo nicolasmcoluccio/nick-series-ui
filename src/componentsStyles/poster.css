@@ -1,0 +1,57 @@
+/* Con :where, el borde y el tamaño los decide cada lugar donde se usa. */
+:where(.poster) {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: var(--linea);
+  overflow: hidden;
+}
+
+button.poster {
+  cursor: zoom-in;
+}
+
+.poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-position: inherit;
+  background-size: cover;
+  object-fit: cover;
+}
+
+.poster__ampliar {
+  position: absolute;
+  /* A la izquierda, lejos de la cruz de la ficha. */
+  left: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--oscuro);
+  color: var(--claro);
+}
+
+.poster:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Los pósters de TMDB miden 2:3. Entra completo a lo ancho y a lo alto. */
+.poster-completo {
+  width: min(780px, 100vw - 24px, (100dvh - 24px) * 2 / 3);
+  margin: auto;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.poster-completo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background-size: cover;
+  object-fit: contain;
+}

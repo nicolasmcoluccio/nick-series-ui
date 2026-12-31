@@ -11,14 +11,11 @@
   min-height: min(500px, 100dvh - 24px);
 }
 
-.ficha__cuerpo > img {
-  display: block;
+.ficha .ficha__poster {
   width: 100%;
   /* El alto lo define el texto; el póster lo acompaña. */
   height: 0;
   min-height: 100%;
-  background: var(--linea);
-  object-fit: cover;
 }
 
 /* Solo se desplaza el resumen: título, datos y botón quedan siempre a la vista. */
@@ -74,16 +71,23 @@
     max-height: calc(100dvh - 24px);
   }
 
-  .ficha__cuerpo > img {
-    flex: none;
-    min-height: 0;
-    height: 180px;
-    object-position: center 20%;
+  .ficha .ficha__poster {
+    /* Si el resumen necesita lugar, se achica primero el póster. */
+    flex: 0 1000 180px;
+    min-height: 100px;
+    background-position: center 20%;
   }
 
   /* Más alto y más abajo, para que entre el televisor completo. */
-  .ficha__cuerpo > .ficha__sin-poster {
-    height: 240px;
+  .ficha .ficha__poster.poster--vacio {
+    flex-basis: 240px;
+  }
+
+  .ficha__poster img {
+    object-position: center 20%;
+  }
+
+  .ficha__poster.poster--vacio img {
     object-position: center 76%;
   }
 
@@ -96,6 +100,17 @@
 
   .ficha h2 {
     padding-right: 0;
+  }
+
+  .ficha .datos {
+    gap: 8px 12px;
+    margin-block: 14px;
+    font-size: 15px;
+  }
+
+  .ficha .ficha__acciones {
+    gap: 4px 20px;
+    margin-top: 16px;
   }
 }
 
@@ -116,14 +131,20 @@
   margin-top: 12px;
 }
 
-/* En pantallas muy bajas el resumen no tendría lugar, así que se desplaza la ficha completa. */
-@media (max-height: 540px) {
-  .ficha {
+/* En pantallas bajas el resumen no tendría lugar, así que se desplaza todo el contenido. La cruz queda fija. */
+@media (max-height: 540px), (max-width: 640px) and (max-height: 720px) {
+  .ficha__cuerpo {
     max-height: calc(100dvh - 24px);
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--slime-vivo) transparent;
   }
 
-  .ficha__cuerpo,
+  .ficha__cuerpo > * {
+    flex-shrink: 0;
+  }
+
   .ficha__texto {
     max-height: none;
   }
