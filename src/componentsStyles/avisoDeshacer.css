@@ -1,0 +1,46 @@
+.aviso-deshacer {
+  position: fixed;
+  z-index: 5;
+  bottom: 20px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 6px 10px 6px 22px;
+  border-radius: 28px;
+  background: var(--oscuro);
+  color: var(--claro);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.35);
+  translate: -50% 0;
+  animation: aviso-deshacer 0.2s ease-out;
+}
+
+.aviso-deshacer button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--naranja-claro);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.aviso-deshacer button:hover {
+  background: var(--oscuro-claro);
+}
+
+.aviso-deshacer button:focus-visible {
+  outline-color: var(--claro);
+}
+
+@keyframes aviso-deshacer {
+  from {
+    opacity: 0;
+    translate: -50% 16px;
+  }
+}

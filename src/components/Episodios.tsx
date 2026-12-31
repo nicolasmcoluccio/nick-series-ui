@@ -3,23 +3,47 @@ import { useSeguimiento } from "../contexto/Seguimiento";
 import type { Episodio, Serie } from "../types";
 import { formatearDia } from "../utils/fechas";
 import { calcularProgreso, yaSeEmitio } from "../utils/progreso";
+import AvisoDeshacer from "./AvisoDeshacer";
 import Confirmacion from "./Confirmacion";
 import Progreso from "./Progreso";
 
 const SIN_VISTOS: number[] = [];
 
+/** Episodios que cambiaron solos al marcar o desmarcar otro. */
+interface Arrastre {
+  ids: number[];
+  visto: boolean;
+}
+
+function textoArrastre({ ids, visto }: Arrastre) {
+  const cuales = visto ? "anterior" : "siguiente";
+  return `También ${visto ? "marcamos" : "desmarcamos"} ${ids.length === 1 ? `el ${cuales}` : `los ${ids.length} ${visto ? "anteriores" : "siguientes"}`}`;
+}
+
 function Episodios({ serie, episodios }: { serie: Serie; episodios: Episodio[] }) {
   const { buscarSeguida, marcarEpisodios } = useSeguimiento();
-  const vistos = buscarSeguida(serie.id)?.vistos ?? SIN_VISTOS;
+  const seguida = buscarSeguida(serie.id);
+  const vistos = seguida?.vistos ?? SIN_VISTOS;
   const temporadas = useMemo(() => [...new Set(episodios.map(({ season }) => season))], [episodios]);
   // Arranca en la temporada que toca ver.
   const [temporada, setTemporada] = useState(() => calcularProgreso(episodios, vistos).siguiente?.season ?? temporadas[0]);
 
   const [confirmando, setConfirmando] = useState(false);
+  const [arrastre, setArrastre] = useState<Arrastre | null>(null);
 
   const visibles = episodios.filter(({ season }) => season === temporada);
   const emitidos = visibles.filter((episodio) => yaSeEmitio(episodio)).map(({ id }) => id);
   const temporadaVista = emitidos.length > 0 && emitidos.every((id) => vistos.includes(id));
+
+  // Las series se ven en orden: al marcar uno se marcan los anteriores de la temporada, y al desmarcarlo, los siguientes.
+  const marcarEnCadena = (id: number, visto: boolean) => {
+    const posicion = emitidos.indexOf(id);
+    const ids = (visto ? emitidos.slice(0, posicion) : emitidos.slice(posicion + 1)).filter((otro) => vistos.includes(otro) !== visto);
+    marcarEpisodios(serie, episodios, [...ids, id], visto);
+    setArrastre(ids.length > 0 ? { ids, visto } : null);
+  };
+  // Si después se cambió algo más, ya no corresponde deshacerlo.
+  const sePuedeDeshacer = arrastre && seguida && arrastre.ids.every((id) => vistos.includes(id) === arrastre.visto);
 
   const todos = episodios.filter((episodio) => yaSeEmitio(episodio));
   const idsTodos = todos.map(({ id }) => id);
@@ -70,7 +94,7 @@ function Episodios({ serie, episodios }: { serie: Serie; episodios: Episodio[] }
               return (
                 <li key={id}>
                   <label>
-                    <input type="checkbox" checked={vistos.includes(id)} disabled={!yaSeEmitio(episodio)} onChange={(e) => marcarEpisodios(serie, episodios, [id], e.target.checked)} />
+                    <input type="checkbox" checked={vistos.includes(id)} disabled={!yaSeEmitio(episodio)} onChange={(e) => marcarEnCadena(id, e.target.checked)} />
                     <span className="episodios__numero">{number}</span>
                     <span className="episodios__nombre">{name}</span>
                     <span className="episodios__datos">
@@ -82,6 +106,19 @@ function Episodios({ serie, episodios }: { serie: Serie; episodios: Episodio[] }
               );
             })}
           </ol>
+          <div role="status">
+            {sePuedeDeshacer && (
+              <AvisoDeshacer
+                key={`${arrastre.visto}-${arrastre.ids.join()}`}
+                texto={textoArrastre(arrastre)}
+                onDeshacer={() => {
+                  marcarEpisodios(serie, episodios, arrastre.ids, !arrastre.visto);
+                  setArrastre(null);
+                }}
+                onCerrar={() => setArrastre(null)}
+              />
+            )}
+          </div>
         </>
       )}
     </section>
