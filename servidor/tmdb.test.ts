@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 import { responder } from "./api";
-import { aElenco, aSerie, crearCliente, elegirTrailer, emparejarEpisodios } from "./tmdb";
+import { aElenco, aPlataformas, aSerie, crearCliente, elegirTrailer, emparejarEpisodios } from "./tmdb";
 
 type Tmdb = Parameters<typeof aSerie>[0];
 const tmdb = (datos: Partial<Tmdb> = {}): Tmdb => ({
@@ -39,7 +39,7 @@ test("completa los nombres de episodios sin traducir y no cuenta los especiales"
     if (pathname.endsWith("/aggregate_credits")) return Response.json({ cast: [] });
     const nombre = { "es-MX": "Episodio 1", "es-ES": "Piloto" }[searchParams.get("language")!];
     const episodes = [{ id: 11, name: nombre, season_number: 1, episode_number: 1, air_date: "2001-01-01", runtime: 40 }];
-    return Response.json({ videos: { results: [] }, ...tmdb({ seasons: [{ season_number: 0 }, { season_number: 1 }] }), "season/1": { episodes } });
+    return Response.json({ videos: { results: [] }, "watch/providers": { results: {} }, ...tmdb({ seasons: [{ season_number: 0 }, { season_number: 1 }] }), "season/1": { episodes } });
   }));
   expect((await crearCliente("x").traerDetalle(1)).episodios).toMatchObject([{ id: 11, name: "Piloto", emision: "2001-01-01" }]);
   expect(pedidos.join()).not.toMatch(/season%2F0|language=en-US&append/);
@@ -52,6 +52,25 @@ test("elige el tráiler en español y evita los de temporadas avanzadas", () => 
   expect(elegir(video("t5", { name: "TRAILER Temporada 5", iso_639_1: "es", official: false }), video("en"))).toBe("en");
   expect(elegir(video("adelanto", { type: "Teaser", iso_639_1: "es" }), video("en"))).toBe("en");
   expect(elegir(video("vimeo", { site: "Vimeo" }), video("detras", { type: "Featurette" }))).toBeUndefined();
+});
+
+test("junta los planes y canales repetidos de cada plataforma", () => {
+  const lista = (...nombres: string[]) => nombres.map((provider_name, display_priority) => ({ provider_name, display_priority, logo_path: "/l.png" }));
+  const { AR, ES } = aPlataformas({
+    AR: { flatrate: lista("Netflix Standard with Ads", "Netflix", "HBO Max Amazon Channel", "HBO Max"), rent: lista("Claro video"), buy: lista("Claro video") },
+    ES: { flatrate: lista("AMC+ Amazon Channel", "AMC Plus Apple TV channel", "Disney Plus"), free: lista("3Cat"), ads: lista("3Cat") },
+  });
+  const nombres = (plataformas: { nombre: string }[]) => plataformas.map(({ nombre }) => nombre);
+  expect(nombres(AR.suscripcion)).toEqual(["Netflix", "HBO Max"]);
+  expect(nombres(AR.compra)).toEqual(["Claro video"]);
+  expect(nombres(ES.suscripcion)).toEqual(["Disney+", "AMC+ (canal de Prime Video)"]);
+  expect(nombres(ES.gratis)).toEqual(["3Cat"]);
+});
+
+test("informa el país de la conexión sin guardar copias", async () => {
+  const respuesta = await responder({ method: "GET", url: "http://localhost/api/pais" }, "x", "ES");
+  expect(await respuesta.json()).toEqual({ pais: "ES" });
+  expect(respuesta.headers.get("Cache-Control")).toBe("no-store");
 });
 
 test("empareja los episodios de la API anterior aunque un doble corra la numeración", () => {

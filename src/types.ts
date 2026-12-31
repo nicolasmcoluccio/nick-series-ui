@@ -39,9 +39,18 @@ export interface Trailer {
   idioma: string;
 }
 
+export interface Plataforma {
+  nombre: string;
+  logo: string;
+}
+
+/** Dónde ver una serie, por código de país (AR, ES...). */
+export type PlataformasPorPais = Record<string, { suscripcion: Plataforma[]; gratis: Plataforma[]; compra: Plataforma[] }>;
+
 export interface DetalleSerie {
   serie: Serie;
   trailer: Trailer | null;
+  plataformas: PlataformasPorPais;
   episodios: Episodio[];
   elenco: Integrante[];
 }
