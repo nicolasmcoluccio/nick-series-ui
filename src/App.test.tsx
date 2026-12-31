@@ -254,3 +254,25 @@ test.each([
   abrir("/serie/2");
   expect(await screen.findByRole("combobox", { name: "País" })).toHaveDisplayValue(pais);
 });
+
+test("marca toda la serie después de confirmar, sin contar lo que no se estrenó", async () => {
+  const api = vi.mocked(fetch).getMockImplementation()!;
+  const episodio = (id: number, season: number, emision: string) => ({ id, name: `Episodio ${id}`, season, number: 1, emision, runtime: 40 });
+  const episodios = [episodio(1, 1, "2001-01-01"), episodio(2, 2, "2002-01-01"), episodio(3, 3, "2999-01-01")];
+  vi.mocked(fetch).mockImplementation(async (url, opciones) => (url === "/api/series/2" ? Response.json({ ...DETALLE, episodios }) : api(url, opciones)));
+  const vistos = () => JSON.parse(localStorage.getItem("series")!)[0]?.vistos;
+  abrir("/serie/2");
+
+  await userEvent.click(await screen.findByRole("button", { name: "Marcar toda la serie como vista" }));
+  expect(screen.getByText(/te faltan 2 episodios.*no se estrenaron/)).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+  expect(vistos()).toBeUndefined();
+
+  await userEvent.click(screen.getByRole("button", { name: "Marcar toda la serie como vista" }));
+  await userEvent.click(screen.getByRole("button", { name: "Marcar todo" }));
+  expect(vistos()).toEqual([1, 2]);
+
+  await userEvent.click(screen.getByRole("button", { name: "Desmarcar toda la serie" }));
+  await userEvent.click(screen.getByRole("button", { name: "Desmarcar todo" }));
+  expect(vistos()).toEqual([]);
+});

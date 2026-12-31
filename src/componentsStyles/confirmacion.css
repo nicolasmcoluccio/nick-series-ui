@@ -1,0 +1,32 @@
+.confirmacion {
+  width: min(460px, 100vw - 32px);
+  margin: auto;
+  border-radius: 24px;
+}
+
+/* El relleno va adentro: un clic en la ventana misma la cierra. */
+.confirmacion__cuerpo {
+  padding: 28px;
+}
+
+.confirmacion .confirmacion__cuerpo h2 {
+  margin: 0;
+  padding-right: 48px;
+  font-size: 28px;
+}
+
+.confirmacion p {
+  margin: 14px 0 24px;
+}
+
+.confirmacion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .confirmacion__cuerpo {
+    padding: 20px;
+  }
+}
