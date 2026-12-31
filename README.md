@@ -86,4 +86,6 @@ src/
 
 ---
 
+Proyecto personal sin fines comerciales. No tiene relación con Nickelodeon.
+
 Este producto usa la API de TMDB, pero no está avalado ni certificado por TMDB. Los datos de plataformas son de [JustWatch](https://www.justwatch.com).

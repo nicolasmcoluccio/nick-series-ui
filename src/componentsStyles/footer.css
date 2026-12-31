@@ -28,6 +28,14 @@
   color: var(--slime-vivo);
 }
 
+.pie__autor {
+  max-width: 340px;
+}
+
+.pie__aclaracion {
+  font-size: 14px;
+}
+
 .pie__fuente {
   max-width: 340px;
   font-size: 14px;
