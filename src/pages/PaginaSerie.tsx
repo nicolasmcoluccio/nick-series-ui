@@ -7,6 +7,7 @@ import Elenco from "../components/Elenco";
 import Episodios from "../components/Episodios";
 import Resumen from "../components/Resumen";
 import SelectorEstado from "../components/SelectorEstado";
+import Trailer from "../components/Trailer";
 import { usePeticion } from "../hooks/usePeticion";
 import { useTitulo } from "../hooks/useTitulo";
 import sinPoster from "../media/imagenes/sin-poster.svg";
@@ -46,7 +47,7 @@ function PaginaSerie() {
     );
   }
 
-  const { serie, episodios, elenco } = datos;
+  const { serie, trailer, episodios, elenco } = datos;
 
   return (
     <main>
@@ -59,7 +60,10 @@ function PaginaSerie() {
             </Link>
             <h1>{serie.name}</h1>
             <DatosSerie serie={serie} />
-            <SelectorEstado serie={serie} />
+            <div className="serie__acciones">
+              <SelectorEstado serie={serie} />
+              <Trailer nombreSerie={serie.name} trailer={trailer} />
+            </div>
           </div>
         </div>
       </section>

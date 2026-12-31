@@ -1,5 +1,5 @@
 import { GENEROS } from "../src/generos";
-import type { DetalleSerie, Episodio, EstadoSerie, Integrante, Serie, SerieConvertida } from "../src/types";
+import type { DetalleSerie, Episodio, EstadoSerie, Integrante, Serie, SerieConvertida, Trailer } from "../src/types";
 
 const URL_TMDB = "https://api.themoviedb.org/3";
 const URL_IMAGENES = "https://image.tmdb.org/t/p";
@@ -34,6 +34,16 @@ interface SerieTmdb {
   poster_path: string | null;
   seasons: { season_number: number }[];
   translations: { translations: { iso_639_1: string; data: { name: string; overview: string } }[] };
+}
+
+interface VideoTmdb {
+  key: string;
+  name: string;
+  site: string;
+  type: string;
+  official: boolean;
+  iso_639_1: string;
+  published_at: string;
 }
 
 interface ElencoTmdb {
@@ -122,6 +132,17 @@ export function aElenco({ cast }: ElencoTmdb): Integrante[] {
   });
 }
 
+/** Prefiere los tráilers en español, los oficiales y los que no cuentan temporadas avanzadas. */
+export function elegirTrailer(videos: VideoTmdb[]): Trailer | null {
+  const puntaje = ({ type, iso_639_1, official, name }: VideoTmdb) =>
+    (type === "Trailer" ? 20 : 0) + (iso_639_1 === "es" ? 4 : 0) + (official ? 3 : 0) + (/(temporada|season|parte|part)\s*([2-9]|1\d)/i.test(name) ? 0 : 3);
+
+  const [elegido] = videos
+    .filter(({ site, type }) => site === "YouTube" && (type === "Trailer" || type === "Teaser"))
+    .sort((a, b) => puntaje(b) - puntaje(a) || a.published_at.localeCompare(b.published_at));
+  return elegido ? { clave: elegido.key, nombre: elegido.name, idioma: elegido.iso_639_1 } : null;
+}
+
 export function crearCliente(token: string) {
   async function pedir<T>(ruta: string, parametros: Record<string, string> = {}, reintentos = 2): Promise<T> {
     const consulta = new URLSearchParams({ language: IDIOMA, ...parametros });
@@ -176,8 +197,11 @@ export function crearCliente(token: string) {
 
   async function traerDetalle(id: number): Promise<DetalleSerie> {
     // En español, los nombres de personas sin traducir vienen en su alfabeto original. En inglés se pueden leer.
-    const [tmdb, elenco] = await Promise.all([pedir<SerieTmdb>(`/tv/${id}`, { append_to_response: "translations" }), pedir<ElencoTmdb>(`/tv/${id}/aggregate_credits`, { language: "en-US" })]);
-    return { serie: aSerie(tmdb), episodios: await traerEpisodios(tmdb), elenco: aElenco(elenco) };
+    const [tmdb, elenco] = await Promise.all([
+      pedir<SerieTmdb & { videos: { results: VideoTmdb[] } }>(`/tv/${id}`, { append_to_response: "translations,videos", include_video_language: "es,en" }),
+      pedir<ElencoTmdb>(`/tv/${id}/aggregate_credits`, { language: "en-US" }),
+    ]);
+    return { serie: aSerie(tmdb), trailer: elegirTrailer(tmdb.videos.results), episodios: await traerEpisodios(tmdb), elenco: aElenco(elenco) };
   }
 
   return {

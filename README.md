@@ -10,7 +10,7 @@ Aplicación web para descubrir series y llevar la cuenta de lo que estás viendo
 
 - **Descubrir:** series conocidas para explorar apenas se entra, o «Sorprendeme», que elige una al azar.
 - **Buscar y filtrar:** búsqueda en vivo, filtros por género, estado y años, y orden por nombre o rating.
-- **Conocer cada serie:** ficha rápida y página propia con episodios y elenco.
+- **Conocer cada serie:** ficha rápida y página propia con tráiler, episodios y elenco.
 - **Seguir series:** pendientes, viendo y vistas, con el progreso por episodio y el próximo que toca ver.
 - **Enterarse de los estrenos:** próximos episodios de las series que estás viendo.
 - **Modo noche:** según el sistema o a elección.
