@@ -12,6 +12,7 @@
   --oscuro-claro: #402566;
   --pie: #26143f;
   --velo: rgb(38 20 63 / 0.72);
+  --fondo-velado: #5f5173;
   --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2326143f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
 
   /* Iguales de día y de noche. */
@@ -40,6 +41,7 @@
   --oscuro-claro: #5f3f92;
   --pie: #0f071c;
   --velo: rgb(8 3 16 / 0.78);
+  --fondo-velado: #0b0515;
   --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f3eefb' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
 }
 
@@ -55,6 +57,13 @@ html {
 
 html:has(dialog[open]) {
   overflow: hidden;
+  /* El velo no cubre el lugar de la barra de desplazamiento, que toma este color. */
+  background: var(--fondo-velado);
+}
+
+/* El ingreso no necesita guardar ese lugar, y sin él el slime llega hasta el borde. */
+html:has(.entrada) {
+  scrollbar-gutter: auto;
 }
 
 body {

@@ -51,3 +51,20 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* Los tres estados entran en un solo renglón. */
+@media (max-width: 640px) {
+  .mis-series__estados {
+    gap: 6px;
+  }
+
+  .mis-series__estados button {
+    flex: 1 0 auto;
+    padding-inline: 8px;
+    font-size: 15px;
+  }
+
+  .mis-series__estados span {
+    margin-left: 2px;
+  }
+}
