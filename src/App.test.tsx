@@ -142,12 +142,17 @@ test("marca episodios, ajusta el estado y muestra el progreso", async () => {
 });
 
 test("avisa antes de quitar una serie con progreso", async () => {
-  const confirmar = vi.spyOn(window, "confirm").mockReturnValue(false);
   abrir("/serie/2");
   await userEvent.click(await screen.findByRole("checkbox", { name: /piloto/i }));
   await userEvent.click(screen.getByRole("button", { name: "Quitar" }));
-  expect(confirmar).toHaveBeenCalledOnce();
+  expect(screen.getByText("Se va a borrar tu progreso en Popular: 1 episodio visto.")).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Cancelar" }));
   expect(screen.getByRole("link", { name: "Mis series 1" })).toBeInTheDocument();
+
+  await userEvent.click(screen.getByRole("button", { name: "Quitar" }));
+  await userEvent.click(screen.getByRole("button", { name: "Quitar serie" }));
+  expect(screen.getByRole("link", { name: "Mis series 0" })).toBeInTheDocument();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });
 
 test("muestra el próximo episodio de las series en emisión que se están viendo", async () => {
