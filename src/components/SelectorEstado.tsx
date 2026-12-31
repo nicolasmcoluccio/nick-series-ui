@@ -1,10 +1,13 @@
+import { useState } from "react";
 import "../componentsStyles/selectorEstado.css";
 import { ESTADOS_SEGUIMIENTO } from "../almacen/seguimiento";
 import { useSeguimiento } from "../contexto/Seguimiento";
 import type { Serie } from "../types";
+import Confirmacion from "./Confirmacion";
 
 function SelectorEstado({ serie }: { serie: Serie }) {
   const { buscarSeguida, cambiarEstado, quitar } = useSeguimiento();
+  const [confirmando, setConfirmando] = useState(false);
   const seguida = buscarSeguida(serie.id);
 
   if (!seguida) {
@@ -15,10 +18,7 @@ function SelectorEstado({ serie }: { serie: Serie }) {
     );
   }
 
-  const confirmarQuitar = () => {
-    const { length } = seguida.vistos;
-    if (length === 0 || window.confirm(`Se va a borrar tu progreso en ${serie.name} (${length} ${length === 1 ? "episodio visto" : "episodios vistos"}). ¿Querés quitarla?`)) quitar(serie);
-  };
+  const { length } = seguida.vistos;
 
   return (
     <div className="selector">
@@ -29,9 +29,18 @@ function SelectorEstado({ serie }: { serie: Serie }) {
           </button>
         ))}
       </div>
-      <button type="button" className="selector__quitar" onClick={confirmarQuitar}>
+      <button type="button" className="selector__quitar" onClick={() => (length > 0 ? setConfirmando(true) : quitar(serie))}>
         Quitar
       </button>
+      {confirmando && (
+        <Confirmacion
+          titulo="¿Quitar de Mis series?"
+          texto={`Se va a borrar tu progreso en ${serie.name}: ${length === 1 ? "1 episodio visto" : `${length} episodios vistos`}.`}
+          accion="Quitar serie"
+          onConfirmar={() => quitar(serie)}
+          onCerrar={() => setConfirmando(false)}
+        />
+      )}
     </div>
   );
 }

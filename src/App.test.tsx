@@ -142,12 +142,17 @@ test("marca episodios, ajusta el estado y muestra el progreso", async () => {
 });
 
 test("avisa antes de quitar una serie con progreso", async () => {
-  const confirmar = vi.spyOn(window, "confirm").mockReturnValue(false);
   abrir("/serie/2");
   await userEvent.click(await screen.findByRole("checkbox", { name: /piloto/i }));
   await userEvent.click(screen.getByRole("button", { name: "Quitar" }));
-  expect(confirmar).toHaveBeenCalledOnce();
+  expect(screen.getByText("Se va a borrar tu progreso en Popular: 1 episodio visto.")).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Cancelar" }));
   expect(screen.getByRole("link", { name: "Mis series 1" })).toBeInTheDocument();
+
+  await userEvent.click(screen.getByRole("button", { name: "Quitar" }));
+  await userEvent.click(screen.getByRole("button", { name: "Quitar serie" }));
+  expect(screen.getByRole("link", { name: "Mis series 0" })).toBeInTheDocument();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });
 
 test("muestra el próximo episodio de las series en emisión que se están viendo", async () => {
@@ -297,4 +302,35 @@ test("en celular el tráiler va directo a YouTube", async () => {
   expect(link).toHaveAttribute("href", "https://www.youtube.com/watch?v=abc123");
   await userEvent.click(link);
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+test("al marcar un episodio se marcan los anteriores, al desmarcarlo los siguientes, y se puede deshacer", async () => {
+  const api = vi.mocked(fetch).getMockImplementation()!;
+  const episodio = (id: number, season: number, number: number, emision = "2001-01-01") => ({ id, name: `Capítulo ${id}`, season, number, emision, runtime: 40 });
+  const episodios = [episodio(10, 1, 1), episodio(21, 2, 1), episodio(22, 2, 2), episodio(23, 2, 3), episodio(24, 2, 4), episodio(25, 2, 5, "2999-01-01")];
+  vi.mocked(fetch).mockImplementation(async (url, opciones) => (url === "/api/series/2" ? Response.json({ ...DETALLE, episodios }) : api(url, opciones)));
+  const vistos = () => JSON.parse(localStorage.getItem("series")!)[0].vistos.toSorted();
+  const tocar = (id: number) => userEvent.click(screen.getByRole("checkbox", { name: new RegExp(`Capítulo ${id}`) }));
+  const deshacer = () => userEvent.click(screen.getByRole("button", { name: "Deshacer" }));
+  abrir("/serie/2");
+  await userEvent.selectOptions(await screen.findByRole("combobox", { name: "Temporada" }), "2");
+
+  // La temporada anterior no se toca.
+  await tocar(23);
+  expect(vistos()).toEqual([21, 22, 23]);
+  expect(screen.getByText("También marcamos los 2 anteriores")).toBeInTheDocument();
+  await deshacer();
+  expect(vistos()).toEqual([23]);
+  expect(screen.queryByRole("button", { name: "Deshacer" })).not.toBeInTheDocument();
+
+  await tocar(24);
+  await tocar(22);
+  expect(vistos()).toEqual([21]);
+  expect(screen.getByText("También desmarcamos los 2 siguientes")).toBeInTheDocument();
+  await deshacer();
+  expect(vistos()).toEqual([21, 23, 24]);
+
+  // Sin otros para arrastrar no hay aviso.
+  await tocar(22);
+  expect(screen.queryByRole("button", { name: "Deshacer" })).not.toBeInTheDocument();
 });
