@@ -3,6 +3,7 @@ import { useSeguimiento } from "../contexto/Seguimiento";
 import type { Episodio, Serie } from "../types";
 import { formatearDia } from "../utils/fechas";
 import { calcularProgreso, yaSeEmitio } from "../utils/progreso";
+import Confirmacion from "./Confirmacion";
 import Progreso from "./Progreso";
 
 const SIN_VISTOS: number[] = [];
@@ -14,9 +15,26 @@ function Episodios({ serie, episodios }: { serie: Serie; episodios: Episodio[] }
   // Arranca en la temporada que toca ver.
   const [temporada, setTemporada] = useState(() => calcularProgreso(episodios, vistos).siguiente?.season ?? temporadas[0]);
 
+  const [confirmando, setConfirmando] = useState(false);
+
   const visibles = episodios.filter(({ season }) => season === temporada);
   const emitidos = visibles.filter((episodio) => yaSeEmitio(episodio)).map(({ id }) => id);
   const temporadaVista = emitidos.length > 0 && emitidos.every((id) => vistos.includes(id));
+
+  const todos = episodios.filter((episodio) => yaSeEmitio(episodio));
+  const idsTodos = todos.map(({ id }) => id);
+  const faltan = idsTodos.filter((id) => !vistos.includes(id)).length;
+  const serieVista = faltan === 0;
+  const variasTemporadas = new Set(todos.map(({ season }) => season)).size > 1;
+
+  const cantidad = (numero: number) => (numero === 1 ? "1 episodio" : `${numero} episodios`);
+  const confirmacion = serieVista
+    ? { titulo: "¿Desmarcar toda la serie?", texto: `Se va a borrar tu progreso en ${serie.name}: ${cantidad(todos.length)}.`, accion: "Desmarcar todo" }
+    : {
+        titulo: "¿Ya la viste toda?",
+        texto: `En ${serie.name} te ${faltan === 1 ? "falta" : "faltan"} ${cantidad(faltan)}. Se ${faltan === 1 ? "va" : "van"} a marcar como ${faltan === 1 ? "visto" : "vistos"}.${todos.length < episodios.length ? " Los que todavía no se estrenaron quedan sin marcar." : ""}`,
+        accion: "Marcar todo",
+      };
 
   return (
     <section>
@@ -39,7 +57,13 @@ function Episodios({ serie, episodios }: { serie: Serie; episodios: Episodio[] }
                 {temporadaVista ? "Desmarcar temporada" : "Marcar temporada como vista"}
               </button>
             )}
+            {variasTemporadas && (
+              <button type="button" className="serie__toda enlace" onClick={() => setConfirmando(true)}>
+                {serieVista ? "Desmarcar toda la serie" : "Marcar toda la serie como vista"}
+              </button>
+            )}
           </div>
+          {confirmando && <Confirmacion {...confirmacion} onConfirmar={() => marcarEpisodios(serie, episodios, idsTodos, !serieVista)} onCerrar={() => setConfirmando(false)} />}
           <ol className="episodios">
             {visibles.map((episodio) => {
               const { id, number, name, emision, runtime } = episodio;

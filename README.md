@@ -12,7 +12,7 @@ Aplicación web para descubrir series y llevar la cuenta de lo que estás viendo
 - **Buscar y filtrar:** búsqueda en vivo, filtros por género, estado y años, y orden por nombre o rating.
 - **Conocer cada serie:** ficha rápida y página propia con tráiler, episodios y elenco.
 - **Saber dónde verla:** plataformas disponibles según el país desde el que se entra, o el que se elija.
-- **Seguir series:** pendientes, viendo y vistas, con el progreso por episodio y el próximo que toca ver.
+- **Seguir series:** pendientes, viendo y vistas, con el progreso por episodio y el próximo que toca ver. Se puede marcar un episodio, una temporada o la serie completa.
 - **Enterarse de los estrenos:** próximos episodios de las series que estás viendo.
 - **Modo noche:** según el sistema o a elección.
 - **Probar la demo:** entra con series de ejemplo ya cargadas, sin registrarse.
