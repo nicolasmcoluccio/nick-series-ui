@@ -9,6 +9,11 @@ const show = (id: number, name: string, datos = {}) => ({ id, name, genres: [], 
 
 const DETALLE = {
   serie: show(2, "Popular"),
+  trailer: { clave: "abc123", nombre: "Tráiler oficial", idioma: "en" },
+  plataformas: {
+    AR: { suscripcion: [{ nombre: "Netflix", logo: "n.png" }], gratis: [], compra: [] },
+    ES: { suscripcion: [{ nombre: "Movistar Plus+", logo: "m.png" }], gratis: [], compra: [] },
+  },
   episodios: [
     { id: 21, name: "Piloto", season: 1, number: 1, emision: "2001-01-01", runtime: 40 },
     { id: 22, name: "Regreso", season: 2, number: 1, emision: null, runtime: null },
@@ -18,6 +23,7 @@ const DETALLE = {
 
 const RESPUESTAS: [RegExp, unknown][] = [
   [/^\/api\/destacadas$/, [show(3, "Popular y mejor"), show(2, "Popular"), show(1, "Poco vista")]],
+  [/^\/api\/pais$/, { pais: "AR" }],
   [/^\/api\/buscar/, [show(9, "Lost")]],
   [/^\/api\/series\/77$/, { ...DETALLE, episodios: [{ id: 771, name: "Estreno", season: 3, number: 1, emision: "2999-01-01", runtime: 40 }] }],
   [/^\/api\/series\/2$/, DETALLE],
@@ -209,4 +215,42 @@ test("avisa qué series no se pudieron convertir", async () => {
   expect(await screen.findByText(/no están en el catálogo nuevo: Rareza/)).toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: "Seguir" }));
   expect(screen.getByRole("link", { name: "Mis series 1" })).toBeInTheDocument();
+});
+
+test("el tráiler se carga recién al abrirlo", async () => {
+  abrir("/serie/2");
+  const boton = await screen.findByRole("button", { name: "Ver tráiler" });
+  expect(screen.queryByTitle("Tráiler oficial")).not.toBeInTheDocument();
+  await userEvent.click(boton);
+  expect(screen.getByTitle("Tráiler oficial")).toHaveAttribute("src", expect.stringContaining("youtube-nocookie.com/embed/abc123"));
+  await userEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+  expect(screen.queryByTitle("Tráiler oficial")).not.toBeInTheDocument();
+});
+
+test("muestra las plataformas del país de la conexión y recuerda el que se elija", async () => {
+  const { unmount } = abrir("/serie/2");
+  expect(await screen.findByText("Netflix")).toBeInTheDocument();
+  await userEvent.selectOptions(screen.getByRole("combobox", { name: "País" }), "España");
+  expect(screen.getByText("Movistar Plus+")).toBeInTheDocument();
+  expect(screen.queryByText("Netflix")).not.toBeInTheDocument();
+  unmount();
+  abrir("/serie/2");
+  expect(await screen.findByText("Movistar Plus+")).toBeInTheDocument();
+});
+
+test("avisa si la serie no está en el país de quien mira", async () => {
+  localStorage.setItem("pais", "UY");
+  abrir("/serie/2");
+  expect(await screen.findByText(/no está en ninguna plataforma en Uruguay/)).toBeInTheDocument();
+});
+
+test.each([
+  ["es-ES", "España"],
+  ["es-419", "Argentina"],
+])("si no se sabe el país de la conexión, usa el del idioma %s", async (idioma, pais) => {
+  vi.spyOn(navigator, "language", "get").mockReturnValue(idioma);
+  const api = vi.mocked(fetch).getMockImplementation()!;
+  vi.mocked(fetch).mockImplementation(async (url, opciones) => (url === "/api/pais" ? Response.json({ pais: null }) : api(url, opciones)));
+  abrir("/serie/2");
+  expect(await screen.findByRole("combobox", { name: "País" })).toHaveDisplayValue(pais);
 });

@@ -1,0 +1,23 @@
+.trailer {
+  /* Entra completo a lo ancho y a lo alto, contando las barras de arriba y de abajo. */
+  width: min(1000px, 100vw - 24px, (100dvh - 152px) * 16 / 9);
+  padding-top: 64px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.trailer .ventana__cerrar {
+  top: 10px;
+}
+
+.trailer iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #000;
+}
+
+.trailer .enlace {
+  margin: 8px 20px 12px;
+}

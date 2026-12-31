@@ -5,8 +5,10 @@ import Aviso from "../components/Aviso";
 import DatosSerie from "../components/DatosSerie";
 import Elenco from "../components/Elenco";
 import Episodios from "../components/Episodios";
+import Plataformas from "../components/Plataformas";
 import Resumen from "../components/Resumen";
 import SelectorEstado from "../components/SelectorEstado";
+import Trailer from "../components/Trailer";
 import { usePeticion } from "../hooks/usePeticion";
 import { useTitulo } from "../hooks/useTitulo";
 import sinPoster from "../media/imagenes/sin-poster.svg";
@@ -46,7 +48,8 @@ function PaginaSerie() {
     );
   }
 
-  const { serie, episodios, elenco } = datos;
+  // El navegador puede tener guardada por una hora una respuesta anterior, sin plataformas.
+  const { serie, trailer, plataformas = {}, episodios, elenco } = datos;
 
   return (
     <main>
@@ -59,7 +62,10 @@ function PaginaSerie() {
             </Link>
             <h1>{serie.name}</h1>
             <DatosSerie serie={serie} />
-            <SelectorEstado serie={serie} />
+            <div className="serie__acciones">
+              <SelectorEstado serie={serie} />
+              <Trailer nombreSerie={serie.name} trailer={trailer} />
+            </div>
           </div>
         </div>
       </section>
@@ -68,6 +74,7 @@ function PaginaSerie() {
           <h2>De qué se trata</h2>
           <Resumen className="serie__resumen" serie={serie} />
         </section>
+        <Plataformas idSerie={serie.id} plataformas={plataformas} />
         <Episodios key={serie.id} serie={serie} episodios={episodios} />
         <Elenco elenco={elenco} />
       </div>
